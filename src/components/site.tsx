@@ -372,7 +372,24 @@ export function Footer() {
 
         <div className="text-sm text-muted-foreground">
           <span className="eyebrow">Say hello</span>
-          <p className="mt-2 font-medium text-primary">hello@saihira.com</p>
+          <a
+            href="mailto:hello@saihira.com"
+            className="mt-2 block font-medium text-primary hover:text-accent transition-colors"
+          >
+            hello@saihira.com
+          </a>
+          <a
+            href="mailto:ru@saihira.in"
+            className="mt-0.5 block font-medium text-primary hover:text-accent transition-colors"
+          >
+            ru@saihira.in
+          </a>
+          <a
+            href="tel:+919820711124"
+            className="mt-1 block font-medium text-primary hover:text-accent transition-colors"
+          >
+            +91 98207 11124
+          </a>
           <p className="mt-1">Mumbai, Maharashtra, India</p>
           <p className="mt-3 text-xs text-muted-foreground">Pan-India Express Shipping Available</p>
         </div>

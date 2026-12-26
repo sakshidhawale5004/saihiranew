@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Reveal } from "@/components/site";
 import { PageHero } from "@/components/PageHero";
 import { addInquiry } from "@/lib/crm";
-import { Mail, MapPin, Gift } from "lucide-react";
+import { Mail, MapPin, Gift, Phone } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -90,6 +90,32 @@ function Contact() {
                     className="mt-1 block font-medium text-accent hover:underline"
                   >
                     hello@saihira.com
+                  </a>
+                  <a
+                    href="mailto:ru@saihira.in"
+                    className="mt-0.5 block font-medium text-accent hover:underline"
+                  >
+                    ru@saihira.in
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 rounded-xl border border-border/80 bg-card p-5 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+                  <Phone className="h-5 w-5 stroke-[1.75]" />
+                </div>
+                <div>
+                  <h4 className="font-display text-lg font-medium text-primary">
+                    Customer Support
+                  </h4>
+                  <p className="text-xs text-muted-foreground">
+                    Direct mobile &amp; order assistance
+                  </p>
+                  <a
+                    href="tel:+919820711124"
+                    className="mt-1 block font-medium text-accent hover:underline"
+                  >
+                    +91 98207 11124
                   </a>
                 </div>
               </div>
