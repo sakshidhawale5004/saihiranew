@@ -21,7 +21,7 @@ const tickerItems = [
   "FREE SHIPPING ACROSS INDIA ON ORDERS ABOVE ₹499",
   "PURE SATTVIK JAIN, GLUTEN-FREE & NO-SALT WELLNESS OPTIONS",
   "ROASTED WITH QUALITY EDIBLE OIL · ZERO ARTIFICIAL PRESERVATIVES",
-  "CORPORATE & FESTIVE GIFT HAMPERS WELCOME · HELLO@SAIHIRA.COM",
+  "CORPORATE & FESTIVE GIFT HAMPERS WELCOME · RU@SAIHIRA.IN",
 ];
 
 export function Ticker() {
@@ -373,14 +373,8 @@ export function Footer() {
         <div className="text-sm text-muted-foreground">
           <span className="eyebrow">Say hello</span>
           <a
-            href="mailto:hello@saihira.com"
-            className="mt-2 block font-medium text-primary hover:text-accent transition-colors"
-          >
-            hello@saihira.com
-          </a>
-          <a
             href="mailto:ru@saihira.in"
-            className="mt-0.5 block font-medium text-primary hover:text-accent transition-colors"
+            className="mt-2 block font-medium text-primary hover:text-accent transition-colors"
           >
             ru@saihira.in
           </a>

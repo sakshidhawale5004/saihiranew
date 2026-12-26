@@ -86,14 +86,8 @@ function Contact() {
                     General enquiries, quotes & orders
                   </p>
                   <a
-                    href="mailto:hello@saihira.com"
-                    className="mt-1 block font-medium text-accent hover:underline"
-                  >
-                    hello@saihira.com
-                  </a>
-                  <a
                     href="mailto:ru@saihira.in"
-                    className="mt-0.5 block font-medium text-accent hover:underline"
+                    className="mt-1 block font-medium text-accent hover:underline"
                   >
                     ru@saihira.in
                   </a>

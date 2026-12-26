@@ -94,8 +94,8 @@ function ReturnPolicyPage() {
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
                   <strong>Notify us within 48 hours:</strong> Send an email to{" "}
-                  <a href="mailto:hello@saihira.com" className="text-accent underline">
-                    hello@saihira.com
+                  <a href="mailto:ru@saihira.in" className="text-accent underline">
+                    ru@saihira.in
                   </a>{" "}
                   or WhatsApp our support line with your Order ID.
                 </li>

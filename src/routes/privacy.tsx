@@ -119,8 +119,8 @@ function PrivacyPage() {
               </p>
               <p className="font-medium text-primary">
                 Email:{" "}
-                <a href="mailto:hello@saihira.com" className="text-accent underline">
-                  hello@saihira.com
+                <a href="mailto:ru@saihira.in" className="text-accent underline">
+                  ru@saihira.in
                 </a>
                 <br />
                 Address: SAIHIRA · SHM Asal, Mumbai, Maharashtra, India.
