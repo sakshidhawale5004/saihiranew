@@ -33,15 +33,26 @@ function Contact() {
   const field =
     "w-full rounded-xl border border-input bg-card px-5 py-3.5 font-sans text-sm outline-none transition duration-200 focus:border-accent focus:ring-1 focus:ring-accent";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    addInquiry({
-      name,
-      phone,
-      email,
-      interest: purpose,
-      message,
-    });
+    const inquiryPayload = { name, phone, email, interest: purpose, message };
+    let savedRemotely = false;
+    try {
+      const res = await fetch("/api/submit-inquiry.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(inquiryPayload),
+      });
+      const ct = res.headers.get("content-type") ?? "";
+      if (res.ok && ct.includes("application/json")) {
+        savedRemotely = true;
+      }
+    } catch {
+      // Fallback below when PHP backend is unavailable (e.g. local Vite dev)
+    }
+    if (!savedRemotely) {
+      addInquiry(inquiryPayload);
+    }
     setSent(true);
   };
 
@@ -51,7 +62,7 @@ function Contact() {
         eyebrow="Corporate Gifting & Support"
         title={
           <>
-            Contact Our <em>Kitchen</em>
+            Contact <em>Us</em>
           </>
         }
         subtitle="Custom festive gift boxes, pan-India wholesale distribution, and friendly customer care for every order."
@@ -120,9 +131,11 @@ function Contact() {
                 </div>
                 <div>
                   <h4 className="font-display text-lg font-medium text-primary">
-                    Artisan Kitchen & Offices
+                    Office Address
                   </h4>
-                  <p className="text-xs text-muted-foreground">Mumbai, Maharashtra, India</p>
+                  <p className="text-xs text-muted-foreground">
+                    204, Hammersmith Estate, Sitladevi Temple Road, Mahim, Mumbai 400016
+                  </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Express pan-India courier delivery
                   </p>

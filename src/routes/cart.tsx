@@ -46,15 +46,15 @@ function Cart() {
               Your cart is empty
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Discover our 19 handmade Gujarati flavours and treat yourself to authentic crunch.
+              See all 54 varieties.
             </p>
             <Link to="/products" className="btn-warm mt-6 inline-flex">
               Explore The Flavours →
             </Link>
           </div>
         ) : (
-          <div className="grid gap-10 md:grid-cols-3">
-            <div className="space-y-4 md:col-span-2">
+          <div className="grid gap-10 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_340px]">
+            <div className="space-y-4">
               {lines.map((l) => (
                 <div
                   key={l.slug}
@@ -109,7 +109,10 @@ function Cart() {
             </div>
 
             <Summary subtotal={subtotal} ship={ship}>
-              <Link to="/checkout" className="btn-warm mt-6 w-full justify-center">
+              <Link
+                to="/checkout"
+                className="btn-warm mt-6 w-full justify-center whitespace-nowrap px-5 py-3.5 text-xs tracking-[0.12em]"
+              >
                 <span>Proceed to Checkout</span>
                 <span>→</span>
               </Link>
@@ -124,12 +127,17 @@ function Cart() {
 export function Summary({
   subtotal,
   ship,
+  discount = 0,
+  couponCode,
   children,
 }: {
   subtotal: number;
   ship: number;
+  discount?: number;
+  couponCode?: string;
   children?: React.ReactNode;
 }) {
+  const discountedSubtotal = Math.max(0, subtotal - discount);
   return (
     <div className="rounded-2xl border border-border/80 bg-card p-6 pt-8 shadow-sm h-fit">
       <h2 className="font-display text-2xl font-medium text-primary">Order Summary</h2>
@@ -138,18 +146,26 @@ export function Summary({
           <span>Subtotal</span>
           <span className="font-medium text-primary">{formatINR(subtotal)}</span>
         </div>
+        {discount > 0 && (
+          <div className="flex justify-between text-emerald-700">
+            <span>Discount{couponCode ? ` (${couponCode})` : ""}</span>
+            <span className="font-semibold">−{formatINR(discount)}</span>
+          </div>
+        )}
         <div className="flex justify-between text-muted-foreground">
           <span>Delivery</span>
           <span className="font-medium text-primary">{ship === 0 ? "Free" : formatINR(ship)}</span>
         </div>
         {ship > 0 && (
           <p className="text-xs text-accent bg-accent/10 p-2 rounded-lg">
-            Add {formatINR(SHIPPING_FREE_ABOVE - subtotal)} more for Free Pan-India Delivery!
+            Add {formatINR(SHIPPING_FREE_ABOVE - discountedSubtotal)} more for Free Pan-India Delivery!
           </p>
         )}
         <div className="flex justify-between border-t border-border/70 pt-3 text-lg font-semibold text-primary">
           <span>Total</span>
-          <span className="font-display text-xl text-primary">{formatINR(subtotal + ship)}</span>
+          <span className="font-display text-xl text-primary">
+            {formatINR(discountedSubtotal + ship)}
+          </span>
         </div>
       </div>
       {children}

@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
+  ClientOnly,
   Outlet,
   Link,
   createRootRouteWithContext,
@@ -14,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Footer, Header } from "@/components/site";
 import { CartProvider } from "@/lib/cart";
+import { syncProductsFromServer } from "@/lib/products";
 import { Toaster } from "sonner";
 import { SprinklesCursor } from "@/components/SprinklesCursor";
 import { Preloader } from "@/components/Preloader";
@@ -116,7 +118,11 @@ function RootComponent() {
   const pathname = router.state.location.pathname.toLowerCase();
   const isStaffArea = pathname.startsWith("/admin") || pathname.startsWith("/crm");
 
-  return (
+  useEffect(() => {
+    void syncProductsFromServer();
+  }, []);
+
+  const content = (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
         {!isStaffArea && <Preloader />}
@@ -130,4 +136,10 @@ function RootComponent() {
       </CartProvider>
     </QueryClientProvider>
   );
+
+  if (import.meta.env["VITE_STATIC_SPA"] === "true") {
+    return <ClientOnly>{content}</ClientOnly>;
+  }
+
+  return content;
 }

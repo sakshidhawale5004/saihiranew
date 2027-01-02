@@ -1,9 +1,5 @@
 import heroImg from "@/assets/saihira/rustic-roti-feast.png";
 import aboutImg from "@/assets/saihira/rustic-bhakri-spices.png";
-import RUSTIC_CHAI from "@/assets/saihira/rustic-khakhra-chai.png";
-import RUSTIC_CORIANDER from "@/assets/saihira/rustic-khakhra-coriander.png";
-import RUSTIC_GOLDEN from "@/assets/saihira/rustic-golden-flatbread.png";
-import RUSTIC_SPICES from "@/assets/saihira/rustic-khakhra-spices.png";
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, Tilt } from "@/components/site";
 import { PageHero } from "@/components/PageHero";
@@ -67,9 +63,9 @@ function About() {
             A Venture Born of <em>Devotion</em>
           </>
         }
-        subtitle="Bringing over three decades of authentic Gujarati culinary expertise and uncompromising purity to every batch."
+        subtitle="Our range brings together Bhakhris, Khakhras, and Rotlas — including Gujarati classics and Sindhi Koki & Lola Bites."
         image={heroImg}
-        badge="Authentic Gujarati Culinary Heritage"
+        badge="Bhakhri · Khakhra · Rotla"
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "About Us" }]}
       />
 
@@ -78,78 +74,75 @@ function About() {
           <Reveal>
             <span className="eyebrow">The Craft Behind Every Crunch</span>
             <h2 className="mt-4 font-display text-4xl sm:text-5xl font-medium text-primary leading-tight">
-              Honouring Gujarati Kitchen Traditions
+              Honouring Traditional Kitchen Craft
             </h2>
             <div className="mt-6 space-y-4 font-sans text-base leading-relaxed text-muted-foreground">
               <p>
-                In an era dominated by automated factories and industrial extrusion, SAIHIRA remains
-                steadfastly faithful to the age-old art of the tawa roast. Our kitchen production
-                is dedicated to our most important flagship product — authentic, thick Gujarati Bhakhri hand-pressed
-                on cast-iron tawas.
+                In an era dominated by automated factories and industrial extrusion, SAIHIRA focuses
+                on traditional tawa roasting — spanning classic Bhakhris, Gujarati favourites, and
+                Sindhi Koki &amp; Lola Bites.
               </p>
               <p>
-                Complementing our bhakhris, every single Khakhra we produce is 100% baked to crispy, gossamer-thin
-                perfection — never deep fried. Every morning, fresh dough is kneaded with stone-ground flours, toasted jeera,
-                fragrant kasuri methi, aromatic spices, and pure quality edible oil.
+                Our Khakhra is thin, crisp and baked, not fried.
               </p>
             </div>
           </Reveal>
           <div className="overflow-hidden rounded-2xl border-2 border-border/80 shadow-luxury">
             <img
               src={aboutImg}
-              alt="Authentic hand-pressed Gujarati bhakhri with spices and herbs"
+              alt="Roasted bhakhri with spices and herbs"
               className="h-[380px] w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
         </div>
 
-        {/* Heritage Kitchen Gallery Strip */}
+        {/* Heritage Kitchen Gallery Strip (Original SAIHIRA 1–4 photos) */}
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="overflow-hidden rounded-xl border border-border shadow-xs group bg-card">
             <img
-              src={RUSTIC_CHAI}
-              alt="Morning Chai and Khakhra Pairing"
+              src="/SAIHIRAIMAGES/SAIHIRA%20(1).jpg"
+              alt="SAIHIRA Bhakhri and Khakhra batch"
               className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="p-2.5 text-center">
               <span className="font-sans text-[0.68rem] font-semibold uppercase tracking-wider text-accent">
-                Morning Chai Ritual
+                Roasted Bhakhri
               </span>
             </div>
           </div>
           <div className="overflow-hidden rounded-xl border border-border shadow-xs group bg-card">
             <img
-              src={RUSTIC_CORIANDER}
-              alt="Fresh Herbs and Spices"
+              src="/SAIHIRAIMAGES/SAIHIRA%20(2).jpg"
+              alt="SAIHIRA serving platter"
               className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="p-2.5 text-center">
               <span className="font-sans text-[0.68rem] font-semibold uppercase tracking-wider text-accent">
-                Fresh Herbs & Coriander
+                Serving Platter
               </span>
             </div>
           </div>
           <div className="overflow-hidden rounded-xl border border-border shadow-xs group bg-card">
             <img
-              src={RUSTIC_GOLDEN}
-              alt="Iron Tawa Slow Roast"
+              src="/SAIHIRAIMAGES/SAIHIRA%20(3).jpg"
+              alt="SAIHIRA chai pairing"
               className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="p-2.5 text-center">
               <span className="font-sans text-[0.68rem] font-semibold uppercase tracking-wider text-accent">
-                Iron Tawa Roast
+                Tea-Time Pairing
               </span>
             </div>
           </div>
           <div className="overflow-hidden rounded-xl border border-border shadow-xs group bg-card">
             <img
-              src={RUSTIC_SPICES}
-              alt="Whole Grains & Hand-Ground Spices"
+              src="/SAIHIRAIMAGES/SAIHIRA%20(4).jpg"
+              alt="SAIHIRA tawa roasted snacks"
               className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="p-2.5 text-center">
               <span className="font-sans text-[0.68rem] font-semibold uppercase tracking-wider text-accent">
-                Pure Stone-Ground Spices
+                Tawa Roasted
               </span>
             </div>
           </div>

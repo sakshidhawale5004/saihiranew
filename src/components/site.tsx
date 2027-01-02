@@ -14,13 +14,13 @@ const nav = [
 ] as const;
 
 const tickerItems = [
-  "OUR PRIME SPECIALTY: AUTHENTIC ARTISANAL BHAKHRIS (FLAGSHIP PRODUCT)",
-  "100% BAKED CRISPY KHAKHRAS · NEVER DEEP FRIED",
-  "50+ SIGNATURE FLAVOURS · WEEKLY FRESH BATCH DISPATCHED",
-  "100% HAND-ROLLED & TAWA ROASTED · QUALITY EDIBLE OIL",
+  "BHAKHRI, KHAKHRA, ROTLA & MOBILE KHAKHRA",
+  "BAKED OR ROASTED · NEVER DEEP FRIED",
+  "54 VARIETIES · VACUUM SEALED PACKS",
+  "ROASTED WITH EDIBLE VEGETABLE OIL",
   "FREE SHIPPING ACROSS INDIA ON ORDERS ABOVE ₹499",
-  "PURE SATTVIK JAIN, GLUTEN-FREE & NO-SALT WELLNESS OPTIONS",
-  "ROASTED WITH QUALITY EDIBLE OIL · ZERO ARTIFICIAL PRESERVATIVES",
+  "NO ONION / GARLIC, GLUTEN-FREE & NO-SALT OPTIONS",
+  "ZERO ARTIFICIAL PRESERVATIVES",
   "CORPORATE & FESTIVE GIFT HAMPERS WELCOME · RU@SAIHIRA.IN",
 ];
 
@@ -90,7 +90,7 @@ export function Header() {
               SAIHIRA
             </span>
             <span className="font-sans text-[0.62rem] sm:text-[0.66rem] font-semibold text-accent uppercase tracking-[0.22em] mt-1">
-              Asal Gujarati Snacks
+              Bhakhri, Khakhra &amp; Rotla
             </span>
           </div>
         </Link>
@@ -137,7 +137,7 @@ export function Header() {
                 to="/products"
                 className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-primary hover:bg-accent/10 transition-colors"
               >
-                <span>All Varieties (53 Flavours)</span>
+                <span>All Varieties (54 Flavours)</span>
                 <span className="text-[10px] text-accent font-mono">View All</span>
               </Link>
               <div className="h-px bg-border/60 my-1" />
@@ -249,7 +249,7 @@ export function Header() {
                 className="font-display text-xl font-medium text-primary hover:text-accent transition-colors py-1 flex items-center justify-between"
               >
                 <span>Our Snacks</span>
-                <span className="text-xs font-sans text-accent font-semibold">53 Flavours</span>
+                <span className="text-xs font-sans text-accent font-semibold">54 Flavours</span>
               </Link>
               <div className="mt-2 pl-3 border-l-2 border-accent/30 grid grid-cols-2 gap-1.5 py-1">
                 {CATEGORIES.map((cat) => (
@@ -313,7 +313,7 @@ export function Footer() {
             love by SAIHIRA.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-accent">
-            <span>100% Preservative Free</span>
+            <span>No Added Preservatives</span>
           </div>
         </div>
 
@@ -331,7 +331,7 @@ export function Footer() {
             </Link>
           ))}
           <Link to="/products" className="transition-colors font-semibold text-accent text-xs mt-1">
-            All 53 Varieties →
+            All 54 Varieties →
           </Link>
         </div>
 
@@ -384,7 +384,9 @@ export function Footer() {
           >
             +91 98207 11124
           </a>
-          <p className="mt-1">Mumbai, Maharashtra, India</p>
+          <p className="mt-1">
+            204, Hammersmith Estate, Sitladevi Temple Road, Mahim, Mumbai 400016
+          </p>
           <p className="mt-3 text-xs text-muted-foreground">Pan-India Express Shipping Available</p>
         </div>
       </div>

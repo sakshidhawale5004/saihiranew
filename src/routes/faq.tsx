@@ -28,15 +28,15 @@ const faqs = [
   ],
   [
     "Are any of your snacks deep fried?",
-    "Never. SAIHIRA snacks are 100% roasted and baked on cast-iron tawas with minimal pure edible oil — giving you clean crunch with zero oily heaviness.",
+    "No. Our Bhakhri is roasted and our Khakhra is baked or roasted. Not fried.",
   ],
   [
     "Do you have Jain and Sattvik options (no onion, no garlic)?",
-    "Yes, many of our 50+ artisanal flavours are made without onion or garlic in strict accordance with pure sattvik traditions. Look for the Jain-friendly badge on each product.",
+    "Yes. Varieties labelled No Onion / Garlic include Methi, Jeera, Masala, Kothmir-Marcha, Pani Puri, Oats Masala, Raagi, Bajari Methi, Plain, and Mug Khakhra, plus Jeera Bhakhri and Farali Bhakhri. Look for the Jain badge on product cards (Methi Khakhra carries the Bestseller badge). Farali Khakhra contains potato, so it is not Jain. Garlic Bhakhri, Chilly Garlic Khakhra, Onion Pepper Bhakhri, and Lasuni Palak contain onion or garlic.",
   ],
   [
     "Which products are suitable for Upvas (fasting)?",
-    "Our Farali Khakhra and Farali Bhakhri are prepared specifically for vrat, made with rajgira, moraiyo, rock salt (sendha namak), and authentic spices.",
+    "Our Farali Bhakhri contains rajgira (amaranth), singhara (water chestnut), moraiyo, edible vegetable oil, and sindhav salt. Our Farali Khakhra contains rajgira, moraiyo, sago, potato, cumin seeds, green chilli, black pepper, vegetable oil, and salt (labelled Salt, not rock salt).",
   ],
   [
     "What is the shelf life and storage recommendation?",

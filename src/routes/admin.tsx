@@ -133,6 +133,12 @@ import {
   exportShippingCSV,
   exportInventoryCSV,
   exportReturnsCSV,
+  fetchRemoteCrmData,
+  loginRemoteAdmin,
+  logoutRemoteAdmin,
+  setRemoteCrmEnabled,
+  sendRemoteTestEmail,
+  updatePaymentStatus,
 } from "@/lib/crm";
 import logoSrc from "@/assets/logo-hd.png";
 
@@ -156,6 +162,7 @@ type TabType =
   | "marketing"
   | "products"
   | "customers"
+  | "inquiries"
   | "orders"
   | "reports"
   | "payments"
@@ -170,8 +177,13 @@ type TabType =
 export function AdminHub() {
   // Authentication state
   const [isLogged, setIsLogged] = useState(false);
+  const [crmMode, setCrmMode] = useState<"checking" | "server" | "local">("checking");
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("admin123");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberSession, setRememberSession] = useState(true);
   const [loginError, setLoginError] = useState("");
@@ -248,6 +260,11 @@ export function AdminHub() {
   const [fDescription, setFDescription] = useState("Thick, crunchy, and slowly roasted over seasoned iron tawas. Prepared fresh daily with zero artificial colors.");
   const [fBestseller, setFBestseller] = useState(true);
   const [isOptimizingImage, setIsOptimizingImage] = useState(false);
+  const [lastCreatedProduct, setLastCreatedProduct] = useState<{
+    name: string;
+    slug: string;
+    url: string;
+  } | null>(null);
 
   // Form state for Coupon
   const [cCode, setCCode] = useState("");
@@ -279,18 +296,81 @@ export function AdminHub() {
     setEmailLogs(getEmailAuditLogs());
   };
 
+  const syncFromServer = async (showToast = false) => {
+    setIsSyncing(true);
+    try {
+      const res = await fetchRemoteCrmData();
+      if (res.mode === "authenticated") {
+        setRemoteCrmEnabled(true);
+        setCrmMode("server");
+        setSyncError(null);
+        setIsLogged(true);
+        setLastSyncedAt(
+          new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        );
+        refreshAllData();
+        if (showToast) toast.success("Live CRM data synced from server.");
+      } else if (res.mode === "unauthenticated") {
+        setRemoteCrmEnabled(true);
+        setCrmMode("server");
+        setSyncError(null);
+        setIsLogged(false);
+      } else if (res.mode === "error") {
+        setRemoteCrmEnabled(true);
+        setCrmMode("server");
+        setSyncError(res.error);
+        if (showToast) toast.error(res.error);
+      } else {
+        setRemoteCrmEnabled(false);
+        setCrmMode("local");
+        setSyncError(null);
+        const auth = localStorage.getItem("saihira_admin_logged");
+        if (auth === "true") setIsLogged(true);
+        if (showToast) toast.info("Local preview mode — live server sync runs on Hostinger.");
+      }
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   // Lifecycle
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const auth = localStorage.getItem("saihira_admin_logged");
-      if (auth === "true") setIsLogged(true);
-
       const savedTheme = localStorage.getItem("saihira_crm_theme") as "light" | "dark" | null;
       if (savedTheme) {
         setTheme(savedTheme);
       }
     }
     refreshAllData();
+
+    let cancelled = false;
+    fetchRemoteCrmData().then((res) => {
+      if (cancelled) return;
+      if (res.mode === "authenticated") {
+        setRemoteCrmEnabled(true);
+        setCrmMode("server");
+        setSyncError(null);
+        setIsLogged(true);
+        setLastSyncedAt(
+          new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        );
+        refreshAllData();
+      } else if (res.mode === "unauthenticated") {
+        setRemoteCrmEnabled(true);
+        setCrmMode("server");
+        setSyncError(null);
+        setIsLogged(false);
+      } else if (res.mode === "error") {
+        setRemoteCrmEnabled(true);
+        setCrmMode("server");
+        setSyncError(res.error);
+      } else {
+        setRemoteCrmEnabled(false);
+        setCrmMode("local");
+        const auth = localStorage.getItem("saihira_admin_logged");
+        if (auth === "true") setIsLogged(true);
+      }
+    });
 
     const handleSync = () => refreshAllData();
     window.addEventListener("saihira:products-updated", handleSync);
@@ -310,6 +390,7 @@ export function AdminHub() {
     window.addEventListener("focus", handleSync);
 
     return () => {
+      cancelled = true;
       window.removeEventListener("saihira:products-updated", handleSync);
       window.removeEventListener("saihira:orders-updated", handleSync);
       window.removeEventListener("saihira:customers-updated", handleSync);
@@ -338,24 +419,98 @@ export function AdminHub() {
     toast.info(`Switched to ${nextTheme === "dark" ? "Dark Roasted" : "Warm Ivory"} theme.`);
   };
 
+  // Auto-refresh live server CRM every 15s and on tab switches while signed in
+  useEffect(() => {
+    if (!isLogged || crmMode !== "server") return;
+    let active = true;
+    const pull = () => {
+      fetchRemoteCrmData().then((res) => {
+        if (!active) return;
+        if (res.mode === "authenticated") {
+          setSyncError(null);
+          setLastSyncedAt(
+            new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          );
+          refreshAllData();
+        } else if (res.mode === "error") {
+          setSyncError(res.error);
+        }
+      });
+    };
+    const id = window.setInterval(pull, 15000);
+    window.addEventListener("focus", pull);
+    return () => {
+      active = false;
+      window.clearInterval(id);
+      window.removeEventListener("focus", pull);
+    };
+  }, [isLogged, crmMode]);
+
+  useEffect(() => {
+    if (!isLogged || crmMode !== "server") return;
+    fetchRemoteCrmData().then((res) => {
+      if (res.mode === "authenticated") {
+        setSyncError(null);
+        setLastSyncedAt(
+          new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        );
+        refreshAllData();
+      } else if (res.mode === "error") {
+        setSyncError(res.error);
+      }
+    });
+  }, [activeTab]);
+
   // Login handler
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const u = username.trim().toLowerCase();
-    const p = password.trim();
-    if (u === "admin" && (p === "admin123" || p === "saihira2026" || p === "bhau2026" || p === "artisan2026")) {
+    const u = username.trim();
+    const p = password;
+    setLoginError("");
+
+    if (crmMode === "server") {
+      setIsLoggingIn(true);
+      try {
+        const res = await loginRemoteAdmin(u, p);
+        if (!res.ok) {
+          setLoginError(res.error);
+          return;
+        }
+        const loaded = await fetchRemoteCrmData();
+        if (loaded.mode === "authenticated") {
+          setRemoteCrmEnabled(true);
+          refreshAllData();
+        }
+        setIsLogged(true);
+        setPassword("");
+        toast.success("Signed in to live SAIHIRA CRM.");
+      } catch {
+        setLoginError("Could not reach server authentication endpoint.");
+      } finally {
+        setIsLoggingIn(false);
+      }
+      return;
+    }
+
+    if (
+      u.toLowerCase() === "admin" &&
+      (p.trim() === "admin123" || p.trim() === "saihira2026" || p.trim() === "bhau2026" || p.trim() === "artisan2026")
+    ) {
       setIsLogged(true);
       if (rememberSession) {
         localStorage.setItem("saihira_admin_logged", "true");
       }
       setLoginError("");
-      toast.success("Welcome, Staff Administrator. SAIHIRA Commerce Hub Active.");
+      toast.success("Welcome, Staff Administrator (local preview mode).");
     } else {
       setLoginError("Invalid credentials. Use admin / admin123");
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (crmMode === "server") {
+      await logoutRemoteAdmin();
+    }
     setIsLogged(false);
     localStorage.removeItem("saihira_admin_logged");
     toast.info("Signed out from Staff Admin Hub.");
@@ -471,7 +626,7 @@ export function AdminHub() {
       });
       toast.success(`Product "${fName}" updated successfully.`);
     } else {
-      addProduct({
+      const created = addProduct({
         name: fName.trim(),
         category: fCategory,
         family: fFamily.trim(),
@@ -485,7 +640,9 @@ export function AdminHub() {
         description: fDescription.trim(),
         badge: fBestseller ? "Signature Batch" : "Artisan",
       });
-      toast.success(`New SKU "${fName}" added to catalog.`);
+      const productUrl = `${window.location.origin}/products/${created.slug}`;
+      setLastCreatedProduct({ name: created.name, slug: created.slug, url: productUrl });
+      toast.success(`New SKU "${created.name}" added! Link: /products/${created.slug}`);
     }
 
     refreshAllData();
@@ -499,8 +656,7 @@ export function AdminHub() {
     if (idx >= 0) {
       const current = list[idx].stock ?? 35;
       const nextStock = Math.max(0, current + delta);
-      list[idx].stock = nextStock;
-      saveStoredProducts(list);
+      updateProduct(list[idx].slug, { stock: nextStock });
       addStockMovement({
         timestamp: new Date().toLocaleString("en-IN"),
         productName: list[idx].name,
@@ -759,26 +915,32 @@ export function AdminHub() {
 
               <button
                 type="submit"
-                className="w-full mt-3 bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-700 text-white font-medium text-xs py-3 rounded-xl shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                disabled={isLoggingIn || crmMode === "checking"}
+                className="w-full mt-3 bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-700 text-white font-medium text-xs py-3 rounded-xl shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Lock size={14} />
-                <span>Sign In to Hub</span>
+                <span>{isLoggingIn ? "Signing In..." : "Sign In to Hub"}</span>
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-border/80 text-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setUsername("admin");
-                  setPassword("admin123");
-                }}
-                className="text-xs text-amber-700 dark:text-amber-400 hover:underline cursor-pointer inline-flex items-center gap-1.5 font-medium"
-              >
-                <Sparkles size={13} />
-                <span>Fill default demo credentials (admin / admin123)</span>
-              </button>
-            </div>
+            {crmMode === "local" && (
+              <div className="mt-6 pt-5 border-t border-border/80 text-center">
+                <p className="text-[11px] text-amber-700 dark:text-amber-400 mb-2">
+                  Local preview mode — upload to Hostinger for live server CRM &amp; order emails.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUsername("admin");
+                    setPassword("admin123");
+                  }}
+                  className="text-xs text-amber-700 dark:text-amber-400 hover:underline cursor-pointer inline-flex items-center gap-1.5 font-medium"
+                >
+                  <Sparkles size={13} />
+                  <span>Fill default demo credentials (admin / admin123)</span>
+                </button>
+              </div>
+            )}
 
             <div className="mt-8 pt-4 border-t border-border/50 text-center text-[11px] text-muted-foreground">
               Need technical assistance? Call support desk at <a href="tel:+919820123456" className="font-semibold text-foreground underline">+91 98201 23456</a>
@@ -821,8 +983,20 @@ export function AdminHub() {
                 SAIHIRA ASAL
               </div>
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 mt-1 font-semibold">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Commerce Hub
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    crmMode === "server" && !syncError
+                      ? "bg-emerald-500 animate-pulse"
+                      : syncError
+                        ? "bg-destructive"
+                        : "bg-amber-500"
+                  }`}
+                />
+                {crmMode === "server" && !syncError
+                  ? "Live Server Sync"
+                  : syncError
+                    ? "Sync Error"
+                    : "Local Preview"}
               </div>
             </div>
           </a>
@@ -904,6 +1078,23 @@ export function AdminHub() {
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 font-bold">
                   {customersList.length}
+                </span>
+              </button>
+
+              <button
+                onClick={() => { setActiveTab("inquiries"); setSidebarOpen(false); }}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-all ${
+                  activeTab === "inquiries"
+                    ? "bg-amber-700 text-white font-semibold shadow-xs"
+                    : "text-foreground/80 hover:bg-black/5 dark:hover:bg-white/5"
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <MessageSquare size={16} />
+                  <span>Inquiries & Leads</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 font-bold">
+                  {inquiriesList.length}
                 </span>
               </button>
 
@@ -1402,7 +1593,7 @@ export function AdminHub() {
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h2 className="font-display text-2xl font-bold">Marketing & Growth Hub</h2>
-                  <p className="text-xs text-muted-foreground">Manage promo discount codes, customer referral campaigns, and broadcast alerts.</p>
+                  <p className="text-xs text-muted-foreground">Manage promo discount codes validated automatically at checkout.</p>
                 </div>
                 <button
                   onClick={() => setIsCouponModalOpen(true)}
@@ -1413,127 +1604,67 @@ export function AdminHub() {
                 </button>
               </div>
 
-              {/* Subtabs */}
-              <div className="flex gap-2 border-b border-border pb-3">
-                <button
-                  onClick={() => setMarketingSubtab("coupons")}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
-                    marketingSubtab === "coupons"
-                      ? "bg-amber-700 text-white"
-                      : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5"
-                  }`}
-                >
-                  Promo Codes ({couponsList.length})
-                </button>
-                <button
-                  onClick={() => setMarketingSubtab("campaigns")}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
-                    marketingSubtab === "campaigns"
-                      ? "bg-amber-700 text-white"
-                      : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5"
-                  }`}
-                >
-                  WhatsApp & SMS Broadcasts ({campaignsList.length})
-                </button>
-              </div>
-
-              {marketingSubtab === "coupons" && (
-                <div className="rounded-2xl bg-card border border-border shadow-xs overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left">
-                      <thead className="bg-black/5 dark:bg-white/5 border-b border-border text-[10px] uppercase font-bold tracking-wider text-muted-foreground">
-                        <tr>
-                          <th className="p-3.5">Code</th>
-                          <th className="p-3.5">Description</th>
-                          <th className="p-3.5">Discount</th>
-                          <th className="p-3.5">Min Order</th>
-                          <th className="p-3.5">Redeemed</th>
-                          <th className="p-3.5">Expiry</th>
-                          <th className="p-3.5">Status</th>
-                          <th className="p-3.5 text-right">Actions</th>
+              <div className="rounded-2xl bg-card border border-border shadow-xs overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-black/5 dark:bg-white/5 border-b border-border text-[10px] uppercase font-bold tracking-wider text-muted-foreground">
+                      <tr>
+                        <th className="p-3.5">Code</th>
+                        <th className="p-3.5">Description</th>
+                        <th className="p-3.5">Discount</th>
+                        <th className="p-3.5">Min Order</th>
+                        <th className="p-3.5">Redeemed</th>
+                        <th className="p-3.5">Expiry</th>
+                        <th className="p-3.5">Status</th>
+                        <th className="p-3.5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {couponsList.map((c) => (
+                        <tr key={c.code} className="hover:bg-black/5 dark:hover:bg-white/5">
+                          <td className="p-3.5 font-bold tracking-wider text-amber-700 dark:text-amber-400 font-mono">
+                            {c.code}
+                          </td>
+                          <td className="p-3.5 text-muted-foreground max-w-xs">{c.description}</td>
+                          <td className="p-3.5 font-semibold">
+                            {c.discountType === "percentage" ? `${c.discountValue}%` : `₹${c.discountValue}`}
+                          </td>
+                          <td className="p-3.5">₹{c.minOrder}</td>
+                          <td className="p-3.5 font-semibold">{c.redeemedCount} orders</td>
+                          <td className="p-3.5 text-muted-foreground">{c.expiryDate}</td>
+                          <td className="p-3.5">
+                            <span
+                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                c.isActive
+                                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                  : "bg-destructive/15 text-destructive"
+                              }`}
+                            >
+                              {c.isActive ? "ACTIVE" : "PAUSED"}
+                            </span>
+                          </td>
+                          <td className="p-3.5 text-right space-x-2">
+                            <button
+                              onClick={() => toggleCouponStatus(c.code)}
+                              className="text-xs text-amber-600 hover:underline cursor-pointer"
+                            >
+                              {c.isActive ? "Pause" : "Activate"}
+                            </button>
+                            <button
+                              onClick={() => {
+                                if (window.confirm(`Delete coupon ${c.code}?`)) deleteCoupon(c.code);
+                              }}
+                              className="text-xs text-destructive hover:underline cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </td>
                         </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border">
-                        {couponsList.map((c) => (
-                          <tr key={c.code} className="hover:bg-black/5 dark:hover:bg-white/5">
-                            <td className="p-3.5 font-bold tracking-wider text-amber-700 dark:text-amber-400 font-mono">
-                              {c.code}
-                            </td>
-                            <td className="p-3.5 text-muted-foreground max-w-xs">{c.description}</td>
-                            <td className="p-3.5 font-semibold">
-                              {c.discountType === "percentage" ? `${c.discountValue}%` : `₹${c.discountValue}`}
-                            </td>
-                            <td className="p-3.5">₹{c.minOrder}</td>
-                            <td className="p-3.5 font-semibold">{c.redeemedCount} orders</td>
-                            <td className="p-3.5 text-muted-foreground">{c.expiryDate}</td>
-                            <td className="p-3.5">
-                              <span
-                                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                                  c.isActive
-                                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                                    : "bg-destructive/15 text-destructive"
-                                }`}
-                              >
-                                {c.isActive ? "ACTIVE" : "PAUSED"}
-                              </span>
-                            </td>
-                            <td className="p-3.5 text-right space-x-2">
-                              <button
-                                onClick={() => toggleCouponStatus(c.code)}
-                                className="text-xs text-amber-600 hover:underline cursor-pointer"
-                              >
-                                {c.isActive ? "Pause" : "Activate"}
-                              </button>
-                              <button
-                                onClick={() => {
-                                  if (window.confirm(`Delete coupon ${c.code}?`)) deleteCoupon(c.code);
-                                }}
-                                className="text-xs text-destructive hover:underline cursor-pointer"
-                              >
-                                Delete
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              )}
-
-              {marketingSubtab === "campaigns" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {campaignsList.map((camp) => (
-                    <div key={camp.id} className="p-5 rounded-2xl bg-card border border-border shadow-xs space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-                          {camp.channel}
-                        </span>
-                        <span className="text-xs font-semibold text-muted-foreground">
-                          {camp.reach} Patrons Reached
-                        </span>
-                      </div>
-                      <h4 className="font-semibold text-sm">{camp.title}</h4>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{camp.description}</p>
-                      <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-border/60 text-xs font-mono text-muted-foreground">
-                        {camp.templateText}
-                      </div>
-                      <div className="pt-2 flex items-center justify-between">
-                        <span className="text-xs font-semibold text-emerald-600">{camp.conversions} Attributed Orders</span>
-                        <a
-                          href={`https://wa.me/?text=${encodeURIComponent(camp.templateText)}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
-                        >
-                          <Share2 size={13} />
-                          <span>Broadcast on WhatsApp</span>
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              </div>
             </div>
           )}
 
@@ -1562,6 +1693,54 @@ export function AdminHub() {
                   </button>
                 </div>
               </div>
+
+              {lastCreatedProduct && (
+                <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="font-semibold text-emerald-800 dark:text-emerald-300">
+                      New product added: {lastCreatedProduct.name}
+                    </div>
+                    <a
+                      href={lastCreatedProduct.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-emerald-700 dark:text-emerald-400 underline break-all"
+                    >
+                      {lastCreatedProduct.url}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(lastCreatedProduct.url);
+                        toast.success("Product link copied!");
+                      }}
+                      className="px-3 py-1.5 rounded-lg border border-emerald-600/30 bg-card text-emerald-800 dark:text-emerald-300 font-semibold cursor-pointer inline-flex items-center gap-1"
+                    >
+                      <Copy size={12} />
+                      <span>Copy Link</span>
+                    </button>
+                    <a
+                      href={lastCreatedProduct.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold inline-flex items-center gap-1"
+                    >
+                      <ExternalLink size={12} />
+                      <span>Open</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setLastCreatedProduct(null)}
+                      className="p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                      aria-label="Dismiss"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Filters */}
               <div className="p-3.5 rounded-2xl bg-card border border-border flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -1673,7 +1852,27 @@ export function AdminHub() {
                                 </div>
                               </div>
                             </td>
-                            <td className="p-3.5 text-right space-x-2">
+                            <td className="p-3.5 text-right space-x-2 whitespace-nowrap">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const url = `${window.location.origin}/products/${p.slug}`;
+                                  navigator.clipboard?.writeText(url);
+                                  toast.success(`Copied link for "${p.name}"`);
+                                }}
+                                title="Copy direct product link"
+                                className="text-xs text-muted-foreground hover:text-foreground hover:underline cursor-pointer"
+                              >
+                                Copy Link
+                              </button>
+                              <a
+                                href={`/products/${p.slug}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline"
+                              >
+                                View
+                              </a>
                               <button
                                 onClick={() => openEditProductModal(p)}
                                 className="text-xs text-amber-600 hover:underline cursor-pointer"
@@ -1809,15 +2008,200 @@ export function AdminHub() {
             </div>
           )}
 
+          {/* ======================= 4B. INQUIRIES & LEADS ======================= */}
+          {activeTab === "inquiries" && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                  <h2 className="font-display text-2xl font-bold">Contact Inquiries & Wholesale Leads</h2>
+                  <p className="text-xs text-muted-foreground">
+                    Every submission from the Contact page is saved on the server and emailed to your notification address.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    onClick={() => syncFromServer(true)}
+                    disabled={isSyncing}
+                    className="px-3 py-2 rounded-xl border border-border bg-card text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
+                  >
+                    <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
+                    <span>{isSyncing ? "Syncing..." : "Sync Inquiries"}</span>
+                  </button>
+                  <button
+                    onClick={() => exportInquiriesCSV(inquiriesList)}
+                    className="px-3 py-2 rounded-xl border border-border bg-card text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <Download size={13} />
+                    <span>Export CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-card border border-border flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="relative flex-1 min-w-[220px]">
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    type="text"
+                    placeholder="Search inquiries by name, email, phone, or interest..."
+                    value={searchInquiries}
+                    onChange={(e) => setSearchInquiries(e.target.value)}
+                    className="w-full bg-background border border-border rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none"
+                  />
+                </div>
+                <select
+                  value={filterInquiryStatus}
+                  onChange={(e) => setFilterInquiryStatus(e.target.value)}
+                  className="bg-background border border-border rounded-xl px-3 py-2 text-xs"
+                >
+                  <option value="all">All Statuses ({inquiriesList.length})</option>
+                  <option value="New Lead">New Lead</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="In Discussion">In Discussion</option>
+                  <option value="Converted">Converted</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+
+              <div className="rounded-2xl bg-card border border-border shadow-xs overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-black/5 dark:bg-white/5 border-b border-border text-[10px] uppercase font-bold tracking-wider text-muted-foreground">
+                      <tr>
+                        <th className="p-3.5">ID & Date</th>
+                        <th className="p-3.5">Contact</th>
+                        <th className="p-3.5">Interest & Message</th>
+                        <th className="p-3.5">Status</th>
+                        <th className="p-3.5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {inquiriesList
+                        .filter((inq) => {
+                          if (filterInquiryStatus !== "all" && inq.status !== filterInquiryStatus) {
+                            return false;
+                          }
+                          if (searchInquiries.trim()) {
+                            const q = searchInquiries.toLowerCase();
+                            return (
+                              inq.id.toLowerCase().includes(q) ||
+                              (inq.name || "").toLowerCase().includes(q) ||
+                              (inq.email || "").toLowerCase().includes(q) ||
+                              (inq.phone || "").toLowerCase().includes(q) ||
+                              (inq.interest || "").toLowerCase().includes(q) ||
+                              (inq.message || "").toLowerCase().includes(q)
+                            );
+                          }
+                          return true;
+                        })
+                        .map((inq) => (
+                          <tr key={inq.id} className="hover:bg-black/5 dark:hover:bg-white/5 align-top">
+                            <td className="p-3.5 whitespace-nowrap">
+                              <div className="font-mono font-bold text-amber-700 dark:text-amber-400">
+                                {inq.id}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground">
+                                {inq.date} {inq.time}
+                              </div>
+                            </td>
+                            <td className="p-3.5">
+                              <div className="font-semibold">{inq.name}</div>
+                              <div className="text-[11px] text-muted-foreground">{inq.phone}</div>
+                              <div className="text-[11px] text-muted-foreground">{inq.email}</div>
+                            </td>
+                            <td className="p-3.5 max-w-md">
+                              <div className="font-semibold text-foreground">{inq.interest}</div>
+                              <p className="mt-1 text-muted-foreground whitespace-pre-wrap leading-relaxed">
+                                {inq.message}
+                              </p>
+                            </td>
+                            <td className="p-3.5">
+                              <select
+                                value={inq.status}
+                                onChange={(e) => {
+                                  updateInquiryStatus(inq.id, e.target.value as InquiryStatus);
+                                  refreshAllData();
+                                }}
+                                className="bg-background border border-border rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none"
+                              >
+                                <option value="New Lead">New Lead</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="In Discussion">In Discussion</option>
+                                <option value="Converted">Converted</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                              </select>
+                            </td>
+                            <td className="p-3.5 text-right whitespace-nowrap space-x-2">
+                              {inq.phone && (
+                                <a
+                                  href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, "")}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-xs text-emerald-600 hover:underline font-semibold"
+                                >
+                                  WhatsApp
+                                </a>
+                              )}
+                              {inq.email && (
+                                <a
+                                  href={`mailto:${inq.email}`}
+                                  className="text-xs text-amber-700 dark:text-amber-400 hover:underline font-semibold"
+                                >
+                                  Email
+                                </a>
+                              )}
+                              <button
+                                onClick={() => {
+                                  if (window.confirm(`Delete inquiry ${inq.id}?`)) {
+                                    deleteInquiry(inq.id);
+                                    refreshAllData();
+                                  }
+                                }}
+                                className="text-xs text-destructive hover:underline font-semibold cursor-pointer"
+                              >
+                                Delete
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      {inquiriesList.length === 0 && (
+                        <tr>
+                          <td colSpan={5} className="py-10 text-center text-muted-foreground">
+                            No inquiries received yet.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* ======================= 5. ORDERS QUEUE & DISPATCH ======================= */}
           {activeTab === "orders" && (
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h2 className="font-display text-2xl font-bold">Orders Management & Processing Queue</h2>
-                  <p className="text-xs text-muted-foreground">Process incoming bookings, dispatch tracking labels, print GST tax invoices, and manage packing slips.</p>
+                  <p className="text-xs text-muted-foreground">
+                    {crmMode === "server"
+                      ? syncError
+                        ? `Sync error: ${syncError}`
+                        : `Synced with live server CRM${lastSyncedAt ? ` · Last updated ${lastSyncedAt}` : ""}`
+                      : "Local preview mode (browser only) — open https://saihira.com/admin for live customer orders."}
+                  </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    onClick={() => syncFromServer(true)}
+                    disabled={isSyncing}
+                    className="px-3 py-2 rounded-xl border border-border bg-card text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
+                  >
+                    <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
+                    <span>{isSyncing ? "Syncing..." : "Sync Live Orders"}</span>
+                  </button>
                   <button
                     onClick={() => exportOrdersCSV(ordersList)}
                     className="px-3 py-2 rounded-xl border border-border bg-card text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"
@@ -2035,6 +2419,7 @@ export function AdminHub() {
                         <th className="p-3.5">Amount</th>
                         <th className="p-3.5">Gateway Ref</th>
                         <th className="p-3.5">Status</th>
+                        <th className="p-3.5 text-right">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">
@@ -2058,6 +2443,20 @@ export function AdminHub() {
                             >
                               {p.status}
                             </span>
+                          </td>
+                          <td className="p-3.5 text-right">
+                            {p.status !== "Settled" && (
+                              <button
+                                onClick={() => {
+                                  updatePaymentStatus(p.orderId, "Settled");
+                                  refreshAllData();
+                                  toast.success(`Payment for ${p.orderId} marked Settled / Paid.`);
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold cursor-pointer"
+                              >
+                                Mark Paid
+                              </button>
+                            )}
                           </td>
                         </tr>
                       ))}
@@ -2809,6 +3208,63 @@ export function AdminHub() {
                 </form>
               </div>
 
+              {/* Order Email Notification Settings */}
+              <div className="p-6 rounded-2xl bg-card border border-border shadow-xs space-y-4">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+                    <Bell size={18} className="text-amber-600" />
+                    <span>Order Email Notifications</span>
+                  </h3>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold">
+                    {crmMode === "server" ? "Live Hostinger Mail" : "Local Preview"}
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Every order placed on the website (Razorpay Online, UPI QR, COD) and every contact inquiry is emailed to this address and logged in Notifications Hub.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-end text-xs">
+                  <div>
+                    <label className="block text-muted-foreground font-semibold mb-1">Order Notification Email</label>
+                    <input
+                      type="email"
+                      value={settings.notificationEmail}
+                      onChange={(e) => setSettings({ ...settings, notificationEmail: e.target.value })}
+                      placeholder="ru@saihira.in"
+                      className="w-full bg-background border border-border rounded-xl px-3 py-2"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        saveStoreSettings(settings);
+                        toast.success("Notification email saved.");
+                      }}
+                      className="px-4 py-2 rounded-xl bg-amber-700 text-white font-semibold hover:bg-amber-800 cursor-pointer"
+                    >
+                      Save
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await sendRemoteTestEmail(settings.notificationEmail);
+                        if (res.ok) {
+                          toast.success(`Test email sent to ${res.recipient || settings.notificationEmail}`);
+                          await fetchRemoteCrmData();
+                          refreshAllData();
+                        } else {
+                          toast.error(res.error || "Could not send test email.");
+                        }
+                      }}
+                      className="px-4 py-2 rounded-xl border border-border bg-card font-semibold hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <Send size={13} />
+                      <span>Send Test Email</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               {/* Razorpay Gateway Settings */}
               <div className="p-6 rounded-2xl bg-card border border-border shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
@@ -2817,20 +3273,13 @@ export function AdminHub() {
                     <span>Razorpay Payment Gateway Integration</span>
                   </h3>
                   <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
-                    Gateway Ready
+                    Keys Secured Server-Side
                   </span>
                 </div>
-
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  For security, your live Razorpay Key ID and Key Secret are stored strictly inside <code className="font-mono">razorpay-config.php</code> outside <code className="font-mono">public_html/</code> on Hostinger — never inside the browser or database.
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-muted-foreground font-semibold mb-1">Razorpay Key ID</label>
-                    <input
-                      type="text"
-                      value={settings.razorpayKeyId}
-                      onChange={(e) => setSettings({ ...settings, razorpayKeyId: e.target.value })}
-                      className="w-full bg-background border border-border rounded-xl px-3 py-2 font-mono"
-                    />
-                  </div>
                   <div>
                     <label className="block text-muted-foreground font-semibold mb-1">Merchant Brand Name</label>
                     <input

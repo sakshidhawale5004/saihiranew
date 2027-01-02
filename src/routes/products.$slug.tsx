@@ -4,6 +4,8 @@ import {
   formatINR,
   getProduct,
   getStoredProducts,
+  syncProductsFromServer,
+  useProducts,
   CATEGORIES,
   KHAKHRA_FEATURES,
   BHAKHRI_FEATURES,
@@ -14,8 +16,12 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }) => {
-    const p = getProduct(params.slug);
+  loader: async ({ params }) => {
+    let p = getProduct(params.slug);
+    if (!p && typeof window !== "undefined") {
+      await syncProductsFromServer(true);
+      p = getProduct(params.slug);
+    }
     if (!p) throw notFound();
     return p;
   },
@@ -36,9 +42,10 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 function ProductPage() {
-  const p = Route.useLoaderData();
+  const initialProduct = Route.useLoaderData();
   const { add } = useCart();
-  const allStored = getStoredProducts();
+  const allStored = useProducts();
+  const p = allStored.find((x) => x.slug === initialProduct.slug) || initialProduct;
   const related = allStored
     .filter((x) => x.category === p.category && x.slug !== p.slug)
     .slice(0, 3);
@@ -79,13 +86,6 @@ function ProductPage() {
               )}
             </p>
             <span className="text-sm font-normal text-muted-foreground">/ {p.weight}</span>
-            {p.stock !== undefined && (
-              <span
-                className={`text-xs px-2 py-0.5 rounded-full font-medium ${p.stock > 15 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}
-              >
-                {p.stock > 0 ? `${p.stock} in stock` : "Out of stock"}
-              </span>
-            )}
           </div>
           <p className="mt-6 text-muted-foreground leading-relaxed">{p.description}</p>
           <div className="mt-6 flex flex-wrap gap-2">

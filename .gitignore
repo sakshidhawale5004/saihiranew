@@ -10,11 +10,19 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+hostinger-upload
+hostinger-upload.zip
 .output
 .vinxi
 .tanstack/**
 .nitro
 *.local
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+razorpay-config.php
 
 # Wrangler / Cloudflare
 .wrangler/

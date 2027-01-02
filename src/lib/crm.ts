@@ -1,5 +1,11 @@
 import type { Product } from "./products";
-import { getStoredProducts, saveStoredProducts, resetProductsCatalog } from "./products";
+import {
+  getStoredProducts,
+  saveStoredProducts,
+  resetProductsCatalog,
+  applyRemoteProductsSnapshot,
+  registerProductSyncHandler,
+} from "./products";
 
 /* ---------------- Types & Interfaces ---------------- */
 
@@ -248,22 +254,22 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   tagline: "Authentic Slow-Roasted Bhakhris & Gossamer Khakhras",
   phone: "+91 98201 23456",
   whatsapp: "919820123456",
-  email: "care@saihiraasal.com",
+  email: "ru@saihira.in",
   address: "Plot 12-B, Industrial Estate, Mahad / Navi Mumbai, Maharashtra - 410206",
   gstin: "27AAACS9821L1Z4",
   freeDeliveryThreshold: 499,
-  shippingFee: 49,
+  shippingFee: 50,
   currencySymbol: "₹",
   razorpayEnabled: true,
   razorpayMode: "live",
-  razorpayKeyId: "rzp_live_SAIHIRA2026",
-  razorpayKeySecret: "••••••••••••••••••••••••",
+  razorpayKeyId: "",
+  razorpayKeySecret: "",
   razorpayMerchantName: "SAIHIRA ASAL FOODS",
   razorpayThemeColor: "#c8501e",
-  notificationEmail: "orders@saihiraasal.com",
-  smtpHost: "smtp.gmail.com",
+  notificationEmail: "ru@saihira.in",
+  smtpHost: "",
   smtpPort: 465,
-  smtpUser: "orders@saihiraasal.com",
+  smtpUser: "",
   smtpPass: "",
   notifTriggerOrder: true,
   notifTriggerInquiry: true,
@@ -420,6 +426,195 @@ export const DEFAULT_TEST_MATRIX: Record<string, TestScenarioItem> = {
   },
 };
 
+/* ---------------- Remote PHP CRM Sync (Hostinger) ---------------- */
+
+export interface RemoteCrmSnapshot {
+  orders?: Order[];
+  customers?: Customer[];
+  inquiries?: Inquiry[];
+  payments?: PaymentTransaction[];
+  shipments?: ShippingLog[];
+  stockLogs?: StockMovement[];
+  returns?: ReturnRequest[];
+  coupons?: PromoCoupon[];
+  tickets?: SupportTicket[];
+  reviews?: ProductReview[];
+  emailLogs?: EmailAuditLog[];
+  settings?: StoreSettings;
+  productOverrides?: Record<string, Partial<Product> & { slug?: string }>;
+  deletedProductSlugs?: string[];
+  stockBySlug?: Record<string, number>;
+}
+
+let remoteCrmEnabled = false;
+
+registerProductSyncHandler((action) => {
+  if (!remoteCrmEnabled) return;
+  if (action.type === "upsert") {
+    pushCrmAction("upsert_product", { product: action.product });
+  } else if (action.type === "delete") {
+    pushCrmAction("delete_product", { slug: action.slug });
+  } else if (action.type === "reset") {
+    pushCrmAction("reset_products");
+  }
+});
+
+export function setRemoteCrmEnabled(enabled: boolean): void {
+  remoteCrmEnabled = enabled;
+}
+
+export function isRemoteCrmEnabled(): boolean {
+  return remoteCrmEnabled;
+}
+
+function pushCrmAction(action: string, payload: Record<string, unknown> = {}): void {
+  if (!remoteCrmEnabled || typeof window === "undefined") return;
+  fetch("/api/crm-action.php", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, ...payload }),
+  }).catch(() => {
+    // Non-blocking fallback; admin can refresh to verify server state.
+  });
+}
+
+export async function fetchRemoteCrmData(): Promise<
+  | { mode: "authenticated"; data: RemoteCrmSnapshot }
+  | { mode: "unauthenticated" }
+  | { mode: "error"; error: string }
+  | { mode: "unavailable" }
+> {
+  if (typeof window === "undefined") return { mode: "unavailable" };
+  try {
+    const res = await fetch("/api/crm-data.php", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    const contentType = res.headers.get("content-type") ?? "";
+    if (!contentType.includes("application/json")) {
+      return { mode: "unavailable" };
+    }
+    if (res.status === 401) {
+      return { mode: "unauthenticated" };
+    }
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      return { mode: "error", error: errData.error || `Server CRM error (${res.status}).` };
+    }
+    const data = (await res.json()) as RemoteCrmSnapshot;
+    applyRemoteCrmSnapshot(data);
+    return { mode: "authenticated", data };
+  } catch {
+    return { mode: "unavailable" };
+  }
+}
+
+export function applyRemoteCrmSnapshot(data: RemoteCrmSnapshot): void {
+  if (typeof window === "undefined") return;
+  if (Array.isArray(data.orders)) localStorage.setItem(STORAGE.ORDERS, JSON.stringify(data.orders));
+  if (Array.isArray(data.customers)) localStorage.setItem(STORAGE.CUSTOMERS, JSON.stringify(data.customers));
+  if (Array.isArray(data.inquiries)) localStorage.setItem(STORAGE.INQUIRIES, JSON.stringify(data.inquiries));
+  if (Array.isArray(data.payments)) localStorage.setItem(STORAGE.PAYMENTS, JSON.stringify(data.payments));
+  if (Array.isArray(data.shipments)) localStorage.setItem(STORAGE.SHIPPING, JSON.stringify(data.shipments));
+  if (Array.isArray(data.stockLogs)) localStorage.setItem(STORAGE.STOCK_LOG, JSON.stringify(data.stockLogs));
+  if (Array.isArray(data.returns)) localStorage.setItem(STORAGE.RETURNS, JSON.stringify(data.returns));
+  if (Array.isArray(data.coupons)) localStorage.setItem(STORAGE.COUPONS, JSON.stringify(data.coupons));
+  if (Array.isArray(data.tickets)) localStorage.setItem(STORAGE.TICKETS, JSON.stringify(data.tickets));
+  if (Array.isArray(data.reviews)) localStorage.setItem(STORAGE.REVIEWS, JSON.stringify(data.reviews));
+  if (Array.isArray(data.emailLogs)) localStorage.setItem(STORAGE.EMAIL_LOGS, JSON.stringify(data.emailLogs));
+  if (data.settings) {
+    localStorage.setItem(
+      STORAGE.SETTINGS,
+      JSON.stringify({ ...DEFAULT_SETTINGS, ...data.settings, razorpayKeySecret: "", smtpPass: "" }),
+    );
+  }
+  if (data.productOverrides || data.deletedProductSlugs || data.stockBySlug) {
+    applyRemoteProductsSnapshot({
+      ...(data.productOverrides ? { overrides: data.productOverrides } : {}),
+      ...(data.deletedProductSlugs ? { deletedSlugs: data.deletedProductSlugs } : {}),
+      ...(data.stockBySlug ? { stockBySlug: data.stockBySlug } : {}),
+    });
+  }
+  dispatchBus("saihira:orders-updated");
+}
+
+export async function loginRemoteAdmin(
+  username: string,
+  password: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const res = await fetch("/api/admin-login.php", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  const contentType = res.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    return { ok: false, error: "PHP backend not reachable." };
+  }
+  const data = (await res.json().catch(() => ({}))) as { authenticated?: boolean; error?: string };
+  if (!res.ok || !data.authenticated) {
+    return { ok: false, error: data.error || "Invalid admin credentials." };
+  }
+  return { ok: true };
+}
+
+export async function logoutRemoteAdmin(): Promise<void> {
+  try {
+    await fetch("/api/admin-logout.php", {
+      method: "POST",
+      credentials: "same-origin",
+    });
+  } catch {
+    // ignore
+  }
+}
+
+export async function sendRemoteTestEmail(
+  to?: string,
+): Promise<{ ok: boolean; recipient?: string; error?: string }> {
+  const res = await fetch("/api/crm-action.php", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "send_test_email", ...(to ? { to } : {}) }),
+  });
+  const contentType = res.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    return { ok: false, error: "PHP mail endpoint requires Hostinger hosting." };
+  }
+  return (await res.json().catch(() => ({ ok: false, error: "Unexpected response." }))) as {
+    ok: boolean;
+    recipient?: string;
+    error?: string;
+  };
+}
+
+export function updatePaymentStatus(
+  orderId: string,
+  status: PaymentTransaction["status"],
+): void {
+  const orderPayStatus: Order["paymentStatus"] =
+    status === "Settled" ? "Paid" : status === "Refunded" ? "Refunded" : status === "Failed" ? "Failed" : "Pending";
+  const payments = getStoredPayments().map((p) => (p.orderId === orderId ? { ...p, status } : p));
+  saveStoredPayments(payments);
+  const orders = getStoredOrders().map((o) => {
+    if (o.id !== orderId) return o;
+    return {
+      ...o,
+      paymentStatus: orderPayStatus,
+      status:
+        orderPayStatus === "Paid" && (o.status === "Processing" || o.status === "Pending")
+          ? ("Confirmed" as OrderStatus)
+          : o.status,
+    };
+  });
+  saveStoredOrders(orders);
+  pushCrmAction("update_payment_status", { orderId, status });
+}
+
 /* ---------------- Helper Dispatch ---------------- */
 function dispatchBus(name: string, detail?: any) {
   if (typeof window !== "undefined") {
@@ -563,15 +758,18 @@ export function updateOrderStatus(id: string, status: OrderStatus): void {
     shipments[shipIdx].podVerified = status === "Delivered";
     saveStoredShipments(shipments);
   }
+  pushCrmAction("update_order_status", { id, status });
 }
 
 export function deleteOrder(id: string): void {
   const orders = getStoredOrders();
   saveStoredOrders(orders.filter((o) => o.id !== id));
+  pushCrmAction("delete_order", { id });
 }
 
 export function clearAllOrders(): void {
   saveStoredOrders([]);
+  pushCrmAction("clear_orders");
 }
 
 /* ---------------- Customers CRM API ---------------- */
@@ -701,11 +899,13 @@ export function addInquiry(
 export function updateInquiryStatus(id: string, status: InquiryStatus): void {
   const inquiries = getStoredInquiries();
   saveStoredInquiries(inquiries.map((inq) => (inq.id === id ? { ...inq, status } : inq)));
+  pushCrmAction("update_inquiry_status", { id, status });
 }
 
 export function deleteInquiry(id: string): void {
   const inquiries = getStoredInquiries();
   saveStoredInquiries(inquiries.filter((inq) => inq.id !== id));
+  pushCrmAction("delete_inquiry", { id });
 }
 
 export function clearAllInquiries(): void {
@@ -780,6 +980,7 @@ export function updateShipmentStatus(orderId: string, status: ShippingLog["statu
   const list = getStoredShipments();
   const updated = list.map((s) => (s.orderId === orderId ? { ...s, status, podVerified: status === "Delivered" } : s));
   saveStoredShipments(updated);
+  pushCrmAction("update_shipment_status", { orderId, status });
 }
 
 /* ---------------- Stock Movement Audit Trail ---------------- */
@@ -808,6 +1009,7 @@ export function addStockMovement(item: Omit<StockMovement, "id">): void {
     id: `MOV-${Date.now().toString().slice(-6)}`,
   };
   saveStoredStockLog([entry, ...logs.slice(0, 150)]);
+  pushCrmAction("add_stock_movement", { movement: entry });
 }
 
 /* ---------------- Returns, Exchanges & Refunds ---------------- */
@@ -839,12 +1041,14 @@ export function addReturnRequest(req: Omit<ReturnRequest, "id" | "date"> & { id?
     date,
   };
   saveStoredReturns([created, ...list]);
+  pushCrmAction("add_return", { returnRequest: created });
   return created;
 }
 
 export function updateReturnStatus(id: string, status: ReturnRequest["status"]): void {
   const list = getStoredReturns();
   saveStoredReturns(list.map((r) => (r.id === id ? { ...r, status } : r)));
+  pushCrmAction("update_return_status", { id, status });
 }
 
 /* ---------------- Marketing: Promo Coupons & Broadcast Campaigns ---------------- */
@@ -873,16 +1077,19 @@ export function addCoupon(coupon: PromoCoupon): void {
   const coupons = getStoredCoupons();
   const filtered = coupons.filter((c) => c.code.toUpperCase() !== coupon.code.toUpperCase());
   saveStoredCoupons([coupon, ...filtered]);
+  pushCrmAction("add_coupon", { coupon });
 }
 
 export function toggleCouponStatus(code: string): void {
   const coupons = getStoredCoupons();
   saveStoredCoupons(coupons.map((c) => (c.code === code ? { ...c, isActive: !c.isActive } : c)));
+  pushCrmAction("toggle_coupon", { code });
 }
 
 export function deleteCoupon(code: string): void {
   const coupons = getStoredCoupons();
   saveStoredCoupons(coupons.filter((c) => c.code !== code));
+  pushCrmAction("delete_coupon", { code });
 }
 
 export function getCampaigns(): BroadcastCampaign[] {
@@ -926,17 +1133,20 @@ export function addSupportTicket(ticket: Omit<SupportTicket, "id" | "date">): Su
     date: new Date().toISOString().slice(0, 10),
   };
   saveStoredTickets([created, ...tickets]);
+  pushCrmAction("add_ticket", { ticket: created });
   return created;
 }
 
 export function updateTicketStatus(id: string, status: SupportTicket["status"]): void {
   const tickets = getStoredTickets();
   saveStoredTickets(tickets.map((t) => (t.id === id ? { ...t, status } : t)));
+  pushCrmAction("update_ticket_status", { id, status });
 }
 
 export function deleteTicket(id: string): void {
   const tickets = getStoredTickets();
   saveStoredTickets(tickets.filter((t) => t.id !== id));
+  pushCrmAction("delete_ticket", { id });
 }
 
 export function getStoredReviews(): ProductReview[] {
@@ -959,6 +1169,7 @@ export function saveStoredReviews(reviews: ProductReview[]): void {
 export function updateReviewStatus(id: string, status: ProductReview["status"]): void {
   const reviews = getStoredReviews();
   saveStoredReviews(reviews.map((r) => (r.id === id ? { ...r, status } : r)));
+  pushCrmAction("update_review_status", { id, status });
 }
 
 /* ---------------- Store Settings ---------------- */
@@ -979,8 +1190,10 @@ export function getStoreSettings(): StoreSettings {
 
 export function saveStoreSettings(settings: StoreSettings): void {
   if (typeof window === "undefined") return;
-  localStorage.setItem(STORAGE.SETTINGS, JSON.stringify(settings));
-  dispatchBus("saihira:settings-updated", settings);
+  const sanitized = { ...settings, razorpayKeySecret: "", smtpPass: "" };
+  localStorage.setItem(STORAGE.SETTINGS, JSON.stringify(sanitized));
+  dispatchBus("saihira:settings-updated", sanitized);
+  pushCrmAction("save_settings", { settings: sanitized });
 }
 
 export function getEmailAuditLogs(): EmailAuditLog[] {
@@ -1008,6 +1221,7 @@ export function addEmailAuditLog(log: Omit<EmailAuditLog, "id" | "timestamp">): 
 export function clearEmailAuditLogs(): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE.EMAIL_LOGS, JSON.stringify([]));
+  pushCrmAction("clear_email_logs");
 }
 
 /* ---------------- End-to-End Test Matrix Scenarios Hub ---------------- */
@@ -1370,6 +1584,7 @@ export function restoreBackupJSON(file: File, onSuccess: () => void, onError: (e
       if (data.returns) saveStoredReturns(data.returns);
       if (data.coupons) saveStoredCoupons(data.coupons);
       if (data.settings) saveStoreSettings(data.settings);
+      pushCrmAction("restore_backup", { backup: data });
       onSuccess();
     } catch {
       onError("Invalid JSON backup structure.");

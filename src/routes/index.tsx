@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Reveal } from "@/components/site";
 import { ProductCard } from "@/components/ProductCard";
 import { Star } from "lucide-react";
-import { products, useProducts, CATEGORIES, imgMethiBhakhri, imgBajariRotla, imgKokiBitesBhakhri, imgNoSaltMethiBhakhri, imgGfMethiBhakhri, imgMobileJeeraAjwain, imgAuthenticFlavours, methi } from "@/lib/products";
+import { products, useProducts, CATEGORIES, imgMethiBhakhri, imgBajariRotla, imgKokiBitesBhakhri, imgNoSaltMethiBhakhri, imgGfMethiBhakhri, imgMobileJeeraAjwain, imgAuthenticFlavours } from "@/lib/products";
 
 // Authentic High-Resolution Visual Assets
 import RUSTIC_ROTI_FEAST from "@/assets/saihira/rustic-roti-feast.png";
@@ -11,16 +11,16 @@ import RUSTIC_ROTI_FEAST from "@/assets/saihira/rustic-roti-feast.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SAIHIRA — Artisanal Handmade Bhakhris & Khakhras · Best in Taste" },
+      { title: "SAIHIRA — Bhakhri, Khakhra & Rotla · Best in Taste" },
       {
         name: "description",
         content:
-          "Our prime specialty is authentic Gujarati Bhakhri, along with paper-thin Khakhras & Rotlas roasted on iron tawas. 50+ authentic flavours dispatched fresh weekly.",
+          "Browse 54 varieties of Bhakhris, baked or roasted Khakhras, and Rotlas — including Gujarati classics and Sindhi Koki & Lola Bites.",
       },
-      { property: "og:title", content: "SAIHIRA — Best in Taste Handmade Gujarati Snacks" },
+      { property: "og:title", content: "SAIHIRA — Best in Taste Bhakhri, Khakhra & Rotla" },
       {
         property: "og:description",
-        content: "Authentic handmade Bhakhris & Khakhras roasted with pure quality edible oil.",
+        content: "Bhakhris, Khakhras, and Rotlas — roasted or baked, not fried.",
       },
     ],
   }),
@@ -34,7 +34,7 @@ const why = [
   ],
   [
     "Stone-Ground Flours",
-    "Pure whole wheat, bajri, ragi, barley, oats, and moong ground in small artisan batches every morning.",
+    "Whole wheat, bajari, raagi, barley, oats, and moong milled in small batches.",
   ],
   [
     "Pure Quality Edible Oil",
@@ -81,7 +81,7 @@ const reviews = [
     "Corporate Client · Bengaluru",
   ],
   [
-    "I was skeptical ordering snacks online, but the crunch is incredible. Crisp, aromatic, zero greasy aftertaste and authentic homemade crunch. Highly recommend the Methi Bhakhri and Bajri Methi.",
+    "I was skeptical ordering snacks online, but the crunch is incredible. Crisp, aromatic, and authentic homemade crunch. Highly recommend the Methi Bhakhri and Bajari Methi.",
     "Dr. Rajesh Vora",
     "Verified Patron · Ahmedabad",
   ],
@@ -132,73 +132,72 @@ function Index() {
         {/* User-Provided Hero Background Image */}
         <img
           src="/SAIHIRAIMAGES/HERO%20SECTION%20IMAGE.png"
-          alt="SAIHIRA Artisanal Gujarati Khakhra & Bhakhri Hero"
+          alt="SAIHIRA Bhakhri and Khakhra Hero"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        {/* Lighter Warm Scrim for Bright, Welcoming Aesthetics and Crisp Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F0]/95 via-[#FAF6F0]/82 sm:via-[#FAF6F0]/65 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6F0]/90 via-transparent to-transparent" />
+        {/* Crisp Left-Side Warm Scrim so Text Stays Razor-Sharp & Right Photo Stays Vivid */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[74%] bg-gradient-to-r from-[#FAF6F0] via-[#FAF6F0]/94 md:via-[#FAF6F0]/86 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#FAF6F0]/90 to-transparent" />
 
         {/* Top Spacer for balance */}
         <div className="hidden sm:block" />
 
         {/* Main Content Area (Left-Aligned, allowing the background artwork to shine) */}
-        <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-8 my-auto">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8 my-auto">
           <div className="max-w-2xl text-left">
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-[#F6EDE2]/95 px-4 py-1.5 shadow-xs backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#8A4519]/30 bg-[#F6EDE2] px-4 py-1.5 shadow-xs">
               <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse shrink-0" />
-              <span className="font-sans text-[0.68rem] sm:text-xs font-bold uppercase tracking-[0.18em] text-accent">
-                Prime Specialty · Dispatched Fresh Weekly
+              <span className="font-sans text-[0.68rem] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8A4519]">
+                Bhakhri · Khakhra · Rotla
               </span>
             </div>
 
             {/* Headline: Balanced, majestic typography */}
-            <h1 className="mt-5 font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-medium tracking-tight text-primary leading-[1.12]">
-              Asal Gujarati Bhakhri <br />
-              <span className="font-serif italic font-normal text-accent">
-                &amp; Crispy Baked Khakhra
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold tracking-tight text-[#24150D] leading-[1.12]">
+              Asal Bhakhri <br />
+              <span className="font-display italic font-medium text-[#9A4E1C]">
+                &amp; Crisp Khakhra
               </span>
             </h1>
 
             {/* Sub-headline: Poetic prime product callout */}
-            <p className="mt-3.5 font-serif italic text-lg sm:text-xl md:text-2xl text-[#6D4733] font-normal leading-snug">
-              Hand-Pressed Bhakhri — Our Prime Specialty
+            <p className="mt-3.5 font-display italic text-xl sm:text-2xl md:text-[1.65rem] text-[#5C3620] font-medium leading-snug">
+              Roasted Bhakhri, Baked or Roasted Khakhra &amp; Rotla
             </p>
 
             {/* Subtitle */}
-            <p className="mt-4 font-sans text-sm sm:text-base font-normal leading-relaxed text-[#544237]/90 max-w-xl">
-              Our artisan craft is dedicated to authentic Gujarati Bhakhri, hand-pressed
-              and slow-roasted on seasoned cast-iron tawas as our prime flagship product. Complemented by 100% baked, paper-thin
-              crispy Khakhras, prepared with stone-ground flours, pure quality edible oil, and zero preservatives.
+            <p className="mt-4 font-sans text-sm sm:text-base font-medium leading-relaxed text-[#38271D] max-w-xl">
+              Explore 54 varieties including traditional Bhakhris, thin crisp Khakhras,
+              Rotlas, Gujarati classics, and Sindhi Koki &amp; Lola Bites — not fried,
+              vacuum packed, and made without added preservatives.
             </p>
 
             {/* Primary Action Button */}
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Link
                 to="/products"
-                className="inline-flex items-center justify-center rounded-full bg-primary px-8 sm:px-9 py-3.5 font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-md transition-all duration-300 hover:bg-accent hover:shadow-lg hover:scale-105 active:scale-95"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary px-8 sm:px-9 py-3.5 font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-md transition-all duration-300 hover:bg-accent hover:shadow-lg hover:scale-105 active:scale-95"
               >
-                Shop Fresh Crunch
+                Shop All Varieties
               </Link>
 
-              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-                <span>Weekly Fresh Batches Dispatched</span>
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#4A3528]">
+                <span>Vacuum Sealed · Pan-India Delivery</span>
               </div>
             </div>
 
             {/* Micro Trust Strip */}
-            <div className="mt-10 pt-6 border-t border-border/60 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-muted-foreground font-sans">
+            <div className="mt-10 pt-6 border-t border-[#24150D]/15 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs font-medium text-[#3F2D22] font-sans">
               <span className="inline-flex items-center gap-1.5">
-                <span className="text-accent font-bold">✓</span> Prime Specialty: Handcrafted Bhakhri
+                <span className="text-accent font-bold">✓</span> No Added Preservatives
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="text-accent font-bold">✓</span> 100% Baked Khakhra (Never Fried)
+                <span className="text-accent font-bold">✓</span> Baked or Roasted (Not Fried)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="text-accent font-bold">✓</span> Pure Quality Edible Oil
+                <span className="text-accent font-bold">✓</span> Vacuum Packed
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="text-accent font-bold">✓</span> Free Delivery Above ₹499
@@ -243,10 +242,10 @@ function Index() {
               </span>
               <div>
                 <h4 className="font-display text-base font-semibold text-primary leading-tight">
-                  100% Baked Khakhra
+                  Baked or Roasted Khakhra
                 </h4>
                 <p className="font-sans text-xs text-muted-foreground mt-0.5">
-                  Slow baked on tawa, never fried
+                  Thin and crisp, never fried
                 </p>
               </div>
             </div>
@@ -317,23 +316,20 @@ function Index() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          WEEKLY FRESH BATCH DISPATCHED ITEM LIST
+          BROWSE BY CATEGORY
           ───────────────────────────────────────────────────────────── */}
-      <section id="weekly-fresh-batch" className="border-t border-border/80 bg-[#FAF7F2] py-20">
+      <section id="browse-by-category" className="border-t border-border/80 bg-[#FAF7F2] py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 animate-pulse" />
-                <span className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-emerald-800">
-                  WEEKLY FRESH BATCH DISPATCHED
-                </span>
-              </div>
+              <span className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                Shop by Range
+              </span>
               <h2 className="mt-2.5 font-display text-4xl sm:text-5xl font-medium text-primary">
-                Weekly Fresh Batch Menu
+                Browse by Category
               </h2>
               <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-                Slow-roasted on iron tawas every week. <span className="font-semibold text-primary">Our prime specialty is Bhakhri — our signature flagship creation</span>, alongside our 100% baked crispy khakhras, ancient-grain recipes, and wellness varieties.
+                Filter across Bhakhri, baked or roasted Khakhra, Rotla, Gluten-Free, No-Salt, and Mobile Khakhra ranges.
               </p>
             </div>
             <Link
@@ -401,7 +397,7 @@ function Index() {
         <div className="text-center max-w-3xl mx-auto">
           <span className="eyebrow">Handcrafted Varieties</span>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl font-medium text-primary">
-            Authentic Gujarati Delights
+            Explore Our Categories
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
             From our prime specialty rustic Bhakhri rounds pricked by hand, ancient-grain &amp; gluten-free bakes, to village Rotlas, gossamer paper-thin Khakhras, and travel-ready mobile crisps.
@@ -423,12 +419,13 @@ function Index() {
             },
             {
               id: "khakhra",
-              title: "100% Baked Khakhras",
-              badge: "100% BAKED · NEVER FRIED",
-              desc: "Paper-thin, blistered crisp & slow-baked on iron tawas",
+              title: "Baked & Roasted Khakhras",
+              badge: "NOT FRIED",
+              desc: "Thin, crisp discs baked or roasted (Farali & Mug are roasted)",
               count: allProducts.filter((x) => x.category === "khakhra").length,
               image:
-                allProducts.find((x) => x.slug === "methi-khakhra")?.image || methi,
+                allProducts.find((x) => x.slug === "methi-khakhra")?.image ||
+                "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/METHI/1.jpg",
               linkCategory: "khakhra",
               isPrime: false,
             },
@@ -436,7 +433,7 @@ function Index() {
               id: "premium-bhakhri",
               title: "Premium Bhakhris",
               badge: "ARTISAN GRAINS & BITES",
-              desc: "Ancient grains, Sindhi Koki bites, Lola bites, Bajri, Moong & Curry Patta",
+              desc: "Sindhi Koki & Lola bites, Bajari, Moong, Curry Patta & more",
               count: allProducts.filter((x) => x.category === "premium-bhakhri").length,
               image:
                 allProducts.find((x) => x.slug === "koki-bites-bhakhri")?.image || imgKokiBitesBhakhri,
@@ -446,7 +443,7 @@ function Index() {
             {
               id: "gluten-free-bhakhri",
               title: "Gluten-Free Bhakhris",
-              badge: "100% WHEAT-FREE",
+              badge: "WHEAT-FREE",
               desc: "Nutritious multi-millets & wheat-free dough roasted on dedicated tawas",
               count: allProducts.filter((x) => x.category === "gluten-free-bhakhri").length,
               image:
@@ -478,9 +475,9 @@ function Index() {
             },
             {
               id: "mobile-khakhra",
-              title: "Mobile Baked Khakhras",
-              badge: "100% BAKED TRAVEL CRISPS",
-              desc: "Compact pocket-sized crispy baked discs designed for effortless travel & snacking",
+              title: "Mobile Khakhras",
+              badge: "TRAVEL CRISPS",
+              desc: "Compact pocket-sized discs designed for travel & snacking",
               count: allProducts.filter((x) => x.category === "mobile-khakhra").length,
               image:
                 allProducts.find((x) => x.slug === "mobile-jeera-ajwain-khakhra")?.image || imgMobileJeeraAjwain,
@@ -491,7 +488,7 @@ function Index() {
               id: "all-varieties",
               title: "All Handcrafted Flavours",
               badge: "BESPOKE HAMPERS",
-              desc: "Explore all 53 handcrafted flavours or build a custom festive gift hamper",
+              desc: "Explore all 54 varieties or enquire for custom gift hampers",
               count: allProducts.length,
               image: imgAuthenticFlavours,
               linkCategory: undefined,
@@ -602,8 +599,7 @@ function Index() {
             The Craft Behind Every Crunch
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
-            Roasted by hand using seasoned iron tawas and traditional wooden presses following
-            authentic Gujarati culinary heritage.
+            Roasted on iron tawas using traditional culinary methods — not fried.
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -658,9 +654,9 @@ function Index() {
           </div>
           <div className="mt-10 grid grid-cols-3 gap-4 text-center">
             {[
-              ["30+", "Years of Craft"],
-              ["100%", "Baked & Handmade"],
-              ["50+", "Artisan Flavours"],
+              ["54", "Varieties"],
+              ["Not Fried", "Baked or Roasted"],
+              ["7", "Snack Ranges"],
             ].map(([a, b]) => (
               <div key={b} className="rounded-xl border border-border/80 bg-card p-4 shadow-sm">
                 <div className="font-display text-3xl font-medium text-primary">{a}</div>

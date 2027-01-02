@@ -7,66 +7,18 @@ interface ProductGalleryProps {
   badge?: string;
 }
 
-// Contextual helpers to infer slide type for gourmet packaging shots
-function getImageLabel(index: number, total: number): string {
-  if (total === 7) {
-    switch (index) {
-      case 0:
-        return "3D Box Pack";
-      case 1:
-        return "Box Front";
-      case 2:
-        return "Pack & Bhakhri";
-      case 3:
-        return "Vacuum Pouch";
-      case 4:
-        return "Serving Shot";
-      case 5:
-        return "Purity & Quality";
-      case 6:
-        return "Nutrition Facts";
-      default:
-        return `Photo ${index + 1}`;
-    }
-  }
-  if (total === 6) {
-    switch (index) {
-      case 0:
-        return "Vacuum Pack";
-      case 1:
-        return "Crisp Discs";
-      case 2:
-        return "Chai Pairing";
-      case 3:
-        return "Golden Stack";
-      case 4:
-        return "Purity Highlights";
-      case 5:
-        return "Nutrition Facts";
-      default:
-        return `Photo ${index + 1}`;
-    }
-  }
-  if (total === 5) {
-    switch (index) {
-      case 0:
-        return "Vacuum Pouch";
-      case 1:
-        return "Artisan Stack";
-      case 2:
-        return "Serving Platter";
-      case 3:
-        return "100% Vegan";
-      case 4:
-        return "Nutrition Facts";
-      default:
-        return `Photo ${index + 1}`;
-    }
-  }
-  if (index === 0) {
-    return "Vacuum Pouch";
-  }
-  return `View ${index + 1}`;
+// Match verified slide content per image URL rather than array position.
+function getImageLabel(imageUrl: string, index: number): string {
+  const decoded = decodeURIComponent(imageUrl);
+  if (/\/Khakhras\/.+\/1\.jpg$/i.test(decoded)) return "Pack Front";
+  if (/\/Khakhras\/.+\/2\.jpg$/i.test(decoded)) return "Pack & Discs";
+  if (/\/Khakhras\/.+\/5\.jpg$/i.test(decoded)) return "Nutrition Table";
+  if (/\/Khakhras\/.+\/6\.jpg$/i.test(decoded)) return "Plate Photo";
+  if (/methi khakra \(2\)\.webp$/i.test(decoded)) return "Pack Front";
+  if (/methi khakra \(1\)\.webp$/i.test(decoded)) return "Stack";
+  if (/methi khakra \(3\)\.webp$/i.test(decoded)) return "Single Disc";
+  if (/methi khakra \(8\)\.webp$/i.test(decoded)) return "Pair";
+  return index === 0 ? "Main Photo" : `Photo ${index + 1}`;
 }
 
 export function ProductGallery({ images, productName, badge }: ProductGalleryProps) {
@@ -117,7 +69,7 @@ export function ProductGallery({ images, productName, badge }: ProductGalleryPro
             </span>
           )}
           <span className="rounded-full bg-primary/80 px-2.5 py-1 text-[0.65rem] font-medium text-white shadow-sm backdrop-blur-md">
-            {getImageLabel(selectedIndex, galleryList.length)}
+            {getImageLabel(currentImage, selectedIndex)}
           </span>
         </div>
 
@@ -144,7 +96,7 @@ export function ProductGallery({ images, productName, badge }: ProductGalleryPro
           <img
             key={currentImage}
             src={currentImage}
-            alt={`${productName} - ${getImageLabel(selectedIndex, galleryList.length)}`}
+            alt={`${productName} - ${getImageLabel(currentImage, selectedIndex)}`}
             className="h-full w-full object-contain max-h-[460px] mx-auto transition-all duration-300 animate-in fade-in zoom-in-95"
             loading="eager"
           />
@@ -190,7 +142,7 @@ export function ProductGallery({ images, productName, badge }: ProductGalleryPro
         <div className="flex items-center gap-2.5 overflow-x-auto pb-2 pt-1 px-1 scrollbar-thin">
           {galleryList.map((thumbUrl, idx) => {
             const isSelected = idx === selectedIndex;
-            const label = getImageLabel(idx, galleryList.length);
+            const label = getImageLabel(thumbUrl, idx);
             return (
               <button
                 key={`${thumbUrl}-${idx}`}
@@ -243,7 +195,7 @@ export function ProductGallery({ images, productName, badge }: ProductGalleryPro
               {productName}
             </h3>
             <p className="text-xs text-white/70">
-              {getImageLabel(selectedIndex, galleryList.length)} · {selectedIndex + 1} of{" "}
+              {getImageLabel(currentImage, selectedIndex)} · {selectedIndex + 1} of{" "}
               {galleryList.length}
             </p>
           </div>

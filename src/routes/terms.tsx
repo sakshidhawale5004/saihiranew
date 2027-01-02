@@ -77,9 +77,6 @@ function TermsPage() {
                   Product weights mentioned (typically 200g pouches) represent standard minimum
                   quantities.
                 </li>
-                <li>
-                  Product imagery on our website represents actual batches produced in our kitchens.
-                </li>
               </ul>
             </div>
           </div>

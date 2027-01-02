@@ -122,25 +122,25 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "gluten-free-bhakhri",
     label: "Gluten Free Bhakhri",
     shortLabel: "Gluten Free",
-    tagline: "100% wheat-free millets & nutritious grains rolled with care.",
+    tagline: "Wheat-free millets & grains rolled with care.",
   },
   {
     id: "rotla",
     label: "Rotla",
     shortLabel: "Rotla",
-    tagline: "Authentic Kathiyawadi hearth-roasted bajra & desi gud rotlas.",
+    tagline: "Authentic Kathiyawadi hearth-roasted bajari & desi gud rotlas.",
   },
   {
     id: "khakhra",
-    label: "Round Baked Khakhra (100% Baked)",
-    shortLabel: "Baked Khakhra",
-    tagline: "100% slow-baked gossamer-thin discs roasted on seasoned iron tawas — never fried.",
+    label: "Round Khakhra (Baked or Roasted)",
+    shortLabel: "Khakhra",
+    tagline: "Thin, crisp discs baked or roasted — never fried.",
   },
   {
     id: "mobile-khakhra",
-    label: "Mobile Baked Khakhra",
-    shortLabel: "Mobile Baked Khakhra",
-    tagline: "100% baked pocket-sized crispy bites designed for effortless travel & snacking.",
+    label: "Mobile Khakhra",
+    shortLabel: "Mobile Khakhra",
+    tagline: "Compact pocket-sized discs designed for travel & snacking.",
   },
 ];
 
@@ -198,7 +198,7 @@ export const PRODUCT_IMAGE_PRESETS = [
   { label: "Pani Puri Khakhra", url: panipuri },
   { label: "Oats Masala Khakhra", url: oats },
   { label: "Ragi Khakhra", url: ragi },
-  { label: "Bajri Methi Khakhra", url: imgBajraMethiKhakhra },
+  { label: "Bajari Methi Khakhra", url: imgBajraMethiKhakhra },
   { label: "Lemon Chilli Khakhra", url: imgLemonChilliKhakhra },
   { label: "Chorafali Khakhra", url: imgChorafaliKhakhra },
   { label: "Jiralu Khakhra", url: imgJiraluKhakhra },
@@ -207,7 +207,7 @@ export const PRODUCT_IMAGE_PRESETS = [
   { label: "Mobile Koki Bite", url: imgMobileKokiBite },
   { label: "Mobile Lasuni Palak", url: imgMobileLasuniPalak },
   { label: "Mobile Juvar", url: imgMobileJuvar },
-  { label: "Authentic Gujarati Flavours", url: imgAuthenticFlavours },
+  { label: "Assorted Flavours", url: imgAuthenticFlavours },
   { label: "Garlic Bhakhri", url: garlic },
   { label: "Farali Bhakhri", url: faraliB },
   { label: "Black Pepper Bhakhri", url: pepper },
@@ -227,49 +227,64 @@ export const BHAKHRI_FEATURES = [
 export const PREMIUM_BHAKHRI_FEATURES = [
   "Handcrafted Artisan Recipe",
   "Slow Roasted (Never Fried)",
-  "Traditional Ancient Millets & Grains",
   "Quality Edible Vegetable Oil",
   "Zero Artificial Colours or Preservatives",
-  "Freshly Dispatched Every Week",
 ];
 
 export const NO_SALT_FEATURES = [
   "Zero Added Salt / Sodium",
   "Slow Tawa Roasted",
   "Heart & Wellness Conscious",
-  "100% Whole Flour & Digestive Spices",
+  "Whole Flour & Digestive Spices",
   "Zero Artificial Preservatives",
 ];
 
 export const GLUTEN_FREE_FEATURES = [
-  "100% Wheat-Free & Gluten-Free Flours",
+  "Wheat-Free & Gluten-Free Flours",
   "Pure Nutrient-Dense Millets",
   "Slow Roasted on Dedicated Tawas",
   "Gentle on Digestion & Gut",
   "Zero Artificial Preservatives",
 ];
 
-export const ROTLA_FEATURES = [
+export const BAJARI_ROTLA_FEATURES = [
   "Authentic Kathiyawadi Hearth Roasted",
   "Thick & Satisfying Desi Texture",
-  "Stone-Ground Bajra / Pearl Millet",
-  "Naturally Sweetened with Desi Gud (Gud Variant)",
-  "100% Wholesome & Preservative Free",
+  "Stone-Ground Bajari / Pearl Millet",
+  "No Added Preservatives",
 ];
 
+export const BAJARI_GUD_ROTLA_FEATURES = [
+  "Authentic Kathiyawadi Hearth Roasted",
+  "Thick & Satisfying Desi Texture",
+  "Stone-Ground Bajari / Pearl Millet",
+  "Naturally Sweetened with Desi Gud",
+  "No Added Preservatives",
+];
+
+export const ROTLA_FEATURES = BAJARI_ROTLA_FEATURES;
+
 export const KHAKHRA_FEATURES = [
-  "100% Baked & Slow Roasted",
-  "Paper-Thin Gossamer Discs",
+  "Baked or Roasted (Not Fried)",
+  "Thin, Crisp Discs",
   "Made with Whole Wheat Flour",
   "Pure Quality Edible Oil",
   "Zero Artificial Preservatives",
   "Multi-Layer Vacuum Freshness",
 ];
 
+export const FARALI_KHAKHRA_FEATURES = [
+  "Roasted (Not Fried)",
+  "Rajgira, moraiyo, sago & potato",
+  "Cumin seeds, green chilli & black pepper",
+  "Vegetable oil & salt",
+  "No onion, no garlic",
+  "Vacuum sealed",
+];
+
 export const MOBILE_KHAKHRA_FEATURES = [
   "Compact Travel-Friendly Pocket Size",
-  "100% Baked Thin & Crunchy",
-  "Stone-Ground Millets & Wheat",
+  "Thin & Crunchy",
   "Mess-Free Snacking On-The-Go",
   "Zero Preservatives · Stays Crisp",
 ];
@@ -328,10 +343,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Methi/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Methi/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Methi/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Methi/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Methi/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Methi/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Methi/7.jpg",
     ],
   ),
@@ -354,12 +367,6 @@ export const initialProducts: Product[] = [
       "/jeera%20bhakri/jeera%20bhakri%20(3).webp",
       "/jeera%20bhakri/jeera%20bhakri%20(4).webp",
       "/jeera%20bhakri/jeera%20bhakri%20(5).webp",
-      "/jeera%20bhakri/jeera%20bhakri%20(6).webp",
-      "/jeera%20bhakri/jeera%20bhakri%20(7).webp",
-      "/jeera%20bhakri/jeera%20bhakri%20(8).webp",
-      "/jeera%20bhakri/jeera%20bhakri%20(9).webp",
-      "/jeera%20bhakri/jeera%20bhakri%20(10).webp",
-      "/jeera%20bhakri/jeera%20bhakri%20(11).webp",
     ],
   ),
   makeItem(
@@ -383,7 +390,7 @@ export const initialProducts: Product[] = [
     "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/1.jpg",
     "Clean wholesome roasted wheat disc",
     "Pure whole wheat dough lightly salted and roasted over seasoned tawas. Pair with fresh white butter (makhan), pickle, or hot masala chai.",
-    ["100% Whole Wheat", "Everyday Classic", "Roasted Not Fried"],
+    ["Whole Wheat", "Everyday Classic", "Roasted Not Fried"],
     BHAKHRI_FEATURES,
     140,
     "200 g",
@@ -392,10 +399,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PLAIN/7.jpg",
     ],
   ),
@@ -418,16 +423,6 @@ export const initialProducts: Product[] = [
       "/bajari%20bhakri/bajari%20bhakri%20(3).webp",
       "/bajari%20bhakri/bajari%20bhakri%20(4).webp",
       "/bajari%20bhakri/bajari%20bhakri%20(5).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(6).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(7).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(8).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(9).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(10).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(11).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(12).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(13).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(14).webp",
-      "/bajari%20bhakri/bajari%20bhakri%20(15).webp",
     ],
   ),
   makeItem(
@@ -446,10 +441,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Kotmir%20Marcha/7.jpg",
     ],
   ),
@@ -469,9 +462,7 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Garlic/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Garlic/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Garlic/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Garlic/4.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Garlic/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Garlic/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Garlic/7.jpg",
     ],
@@ -492,10 +483,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Mari/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Mari/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Mari/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Mari/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Mari/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Mari/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Mari/7.jpg",
     ],
   ),
@@ -515,10 +504,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/PAV%20BHAJI/7.jpg",
     ],
   ),
@@ -538,10 +525,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Pani%20Puri/7.jpg",
     ],
   ),
@@ -565,10 +550,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Bajari%20Methi/7.jpg",
     ],
   ),
@@ -588,10 +571,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Koki%20Bites/7.jpg",
     ],
   ),
@@ -614,7 +595,6 @@ export const initialProducts: Product[] = [
       "/wetransfer_bhakhris_2026-11-12_0630/Lola%20Bites/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Lola%20Bites/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Lola%20Bites/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Lola%20Bites/6.jpg",
     ],
   ),
   makeItem(
@@ -633,10 +613,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Onion%20Pepper/7.jpg",
     ],
   ),
@@ -656,10 +634,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Jav/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jav/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Jav/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jav/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jav/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Jav/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jav/7.jpg",
     ],
   ),
@@ -669,7 +645,7 @@ export const initialProducts: Product[] = [
     "premium-bhakhri",
     "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/1.jpg",
     "Calcium-rich red finger millet artisanal roast",
-    "100% nutrient-dense ragi roasted into a satisfying earthy disc. Rich in natural calcium, iron, and slow-burning energy.",
+    "Nutrient-dense ragi roasted into a satisfying earthy disc. Rich in natural calcium, iron, and slow-burning energy.",
     ["Ragi (Nachni)", "Calcium Rich", "Super Grain"],
     PREMIUM_BHAKHRI_FEATURES,
     150,
@@ -679,10 +655,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/RAGGI/7.jpg",
     ],
   ),
@@ -702,10 +676,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Jaggery/7.jpg",
     ],
   ),
@@ -725,10 +697,8 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Farali/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Farali/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Farali/3.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Farali/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Farali/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Farali/6.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Farali/7.jpg",
     ],
   ),
@@ -827,7 +797,7 @@ export const initialProducts: Product[] = [
     imgNoSaltBajariBhakhri,
     "Rustic pearl millet without added salt",
     "Wholesome Saurashtra pearl millet flour roasted slowly on iron tawas with zero added sodium.",
-    ["Zero Added Salt", "100% Bajra", "Wholesome Grain"],
+    ["Zero Added Salt", "Bajari", "Wholesome Grain"],
     NO_SALT_FEATURES,
     140,
     "200 g",
@@ -853,9 +823,6 @@ export const initialProducts: Product[] = [
     "Gluten Free",
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Methi/1.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Methi/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Methi/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Methi/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Methi/5.jpg",
     ],
   ),
@@ -874,9 +841,6 @@ export const initialProducts: Product[] = [
     "Gluten Free",
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Jeera/1.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Jeera/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Jeera/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Jeera/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Jeera/5.jpg",
     ],
   ),
@@ -895,9 +859,6 @@ export const initialProducts: Product[] = [
     "Gluten Free",
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Masala/1.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Masala/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Masala/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Masala/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Gluten%20Free%20Bhakhri/Masala/5.jpg",
     ],
   ),
@@ -920,11 +881,6 @@ export const initialProducts: Product[] = [
       "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(11).webp",
       "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(13).webp",
       "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(14).webp",
-      "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(15).webp",
-      "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(16).webp",
-      "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(17).webp",
-      "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(18).webp",
-      "/gulten%20free%20kothmir%20mobile%20khakra%20(19)/gulten%20free%20kothmir%20mobile%20khakra%20(19).webp",
     ],
   ),
   makeItem(
@@ -946,12 +902,6 @@ export const initialProducts: Product[] = [
       "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(1).webp",
       "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(3).webp",
       "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(5).webp",
-      "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(6).webp",
-      "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(7).webp",
-      "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(8).webp",
-      "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(9).webp",
-      "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(10).webp",
-      "/gulten%20free%20koki%20bites%20bhakri/gulten%20free%20koki%20bites%20bhakri%20(11).webp",
     ],
   ),
   makeItem(
@@ -980,7 +930,7 @@ export const initialProducts: Product[] = [
     "Thick traditional Kathiyawadi pearl millet rotla",
     "Hand-patted thick bajra disc slow-baked on open cast-iron hearth tawas. Deep, rustic, nutty flavor straight from Saurashtra.",
     ["Desi Bajari", "Thick Hearth Roast", "Authentic Village Style"],
-    ROTLA_FEATURES,
+    BAJARI_ROTLA_FEATURES,
     130,
     "200 g",
     "Village Specialty",
@@ -992,9 +942,9 @@ export const initialProducts: Product[] = [
     "rotla",
     imgBajariGudRotla,
     "Rustic bajra rotla sweetened with desi jaggery",
-    "Kneaded with pure melted desi jaggery and roasted bajra flour. A warm, nourishing Gujarati winter favorite.",
+    "Kneaded with pure melted desi jaggery and roasted bajari flour. A warm, nourishing winter favorite.",
     ["Bajra & Desi Gud", "Natural Jaggery", "Traditional Energy"],
-    ROTLA_FEATURES,
+    BAJARI_GUD_ROTLA_FEATURES,
     130,
     "200 g",
     "Desi Gud Rotla",
@@ -1008,30 +958,26 @@ export const initialProducts: Product[] = [
     "methi-khakhra",
     "Methi Khakhra",
     "khakhra",
-    "/methi%20khakra/methi%20khakra%20(2).webp",
+    "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/METHI/1.jpg",
     "Earthy aroma of slow-baked kasuri fenugreek",
     "Paper-thin, hand-rolled and slow-roasted on cast-iron tawas to crisp perfection with aromatic kasuri methi.",
     ["Kasuri Methi", "Paper-Thin", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Wheat flour, edible oil & iodized salt",
+      "Kasuri methi, red chilli & turmeric",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Bestseller",
     "Whole Wheat Khakhra",
     [
-      "/methi%20khakra/methi%20khakra%20(2).webp",
-      "/methi%20khakra/methi%20khakra%20(1).webp",
-      "/methi%20khakra/methi%20khakra%20(3).webp",
-      "/methi%20khakra/methi%20khakra%20(4).webp",
-      "/methi%20khakra/methi%20khakra%20(5).webp",
-      "/methi%20khakra/methi%20khakra%20(6).webp",
-      "/methi%20khakra/methi%20khakra%20(7).webp",
-      "/methi%20khakra/methi%20khakra%20(8).webp",
-      "/methi%20khakra/methi%20khakra%20(9).webp",
-      "/methi%20khakra/methi%20khakra%20(10).webp",
-      "/methi%20khakra/methi%20khakra%20(11).webp",
-      "/methi%20khakra/methi%20khakra%20(12).webp",
-      "/methi%20khakra/methi%20khakra%20(13).webp",
-      "/methi%20khakra/methi%20khakra%20(14).webp",
+      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/METHI/1.jpg",
+      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/METHI/2.jpg",
+      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/METHI/6.jpg",
+      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/METHI/5.jpg",
     ],
   ),
   makeItem(
@@ -1042,7 +988,13 @@ export const initialProducts: Product[] = [
     "Warm aromatic notes of roasted cumin seeds",
     "Gossamer thin wheat disc roasted with hand-roasted cumin seeds. Authentic Jain sattvik breakfast pairing with morning chai.",
     ["Roasted Cumin", "Jain Sattvik", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Wheat flour, edible oil & iodized salt",
+      "Cumin seeds & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Jain Sattvik",
@@ -1050,8 +1002,6 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/JEERA/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/JEERA/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/JEERA/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/JEERA/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/JEERA/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/JEERA/6.jpg",
     ],
@@ -1064,7 +1014,13 @@ export const initialProducts: Product[] = [
     "Bold house spice blend with lively crunch",
     "Paper-thin and toasted until golden blisters form. Seasoned with an authentic Gujarat dry masala mix.",
     ["House Spices", "Zesty & Crisp", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Wheat flour, edible oil & iodized salt",
+      "Cumin, red chilli, turmeric & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Top Crunch",
@@ -1072,8 +1028,6 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MASALA/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MASALA/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MASALA/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MASALA/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MASALA/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MASALA/6.jpg",
     ],
@@ -1086,7 +1040,13 @@ export const initialProducts: Product[] = [
     "Garden-fresh coriander and lively green chilli",
     "Crisp, green, and vibrant. Rolled with freshly ground coriander and spicy green chillies for a refreshing kick.",
     ["Fresh Coriander", "Green Chilli", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Wheat flour, vegetable oil & iodized salt",
+      "Coriander, turmeric & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Zesty Green",
@@ -1094,8 +1054,6 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/KOTHMIR/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/KOTHMIR/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/KOTHMIR/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/KOTHMIR/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/KOTHMIR/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/KOTHMIR/6.jpg",
     ],
@@ -1108,7 +1066,13 @@ export const initialProducts: Product[] = [
     "Tangy zing of street-side pani puri spices",
     "Infused with tangy dried mango, black salt, and refreshing mint for the authentic taste of street-side pani puri in crisp form.",
     ["Pani Puri Spices", "Street-Side Zing", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour, vegetable oil & iodized salt",
+      "Vegetables & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Customer Favourite",
@@ -1116,8 +1080,6 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/PANI%20PURI/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/PANI%20PURI/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/PANI%20PURI/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/PANI%20PURI/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/PANI%20PURI/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/PANI%20PURI/6.jpg",
     ],
@@ -1130,7 +1092,14 @@ export const initialProducts: Product[] = [
     "Hearty rolled oats with warming masala blend",
     "Wholesome rolled oats blended with whole wheat flour and toasted spices for high fibre and lasting fullness.",
     ["Rolled Oats", "High Fibre", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour & oats",
+      "Vegetable oil, iodized salt & cumin",
+      "Red chilli, turmeric & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "High Fibre",
@@ -1138,10 +1107,7 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/OATS/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/OATS/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/OATS/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/OATS/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/OATS/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/OATS/6.jpg",
     ],
   ),
   makeItem(
@@ -1152,7 +1118,14 @@ export const initialProducts: Product[] = [
     "Nutritious finger millet baked wafer-thin",
     "Rich in plant calcium and dietary fibre. Red ragi millet roasted into delicate, paper-thin crispy discs.",
     ["Ragi / Nachni", "Calcium Rich", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour & raagi (nachni)",
+      "Vegetable oil, iodized salt & turmeric",
+      "Coriander leaves & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Superfood",
@@ -1160,8 +1133,6 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/RAGGI/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/RAGGI/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/RAGGI/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/RAGGI/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/RAGGI/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/RAGGI/6.jpg",
     ],
@@ -1170,22 +1141,28 @@ export const initialProducts: Product[] = [
     "bajri-methi-khakhra",
     "Bajari Methi Khakhra",
     "khakhra",
-    "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/1.jpg",
-    "Earthy pearl millet with aromatic fenugreek",
+    "/methi%20khakra/methi%20khakra%20(2).webp",
+    "Earthy bajari with aromatic methi",
     "Wholesome pearl millet flour combined with sun-dried methi leaves and slow-baked for a satisfying village-style crunch.",
-    ["Pearl Millet", "Fenugreek", "Baked"],
-    KHAKHRA_FEATURES,
+    ["Pearl Millet", "Methi", "Baked"],
+    [
+      "Baked",
+      "Whole wheat flour & millet (bajari)",
+      "Vegetable oil, iodized salt & spices",
+      "Methi leaves",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Village Style",
     "Millet Khakhra",
     [
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/1.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/4.jpg",
+      "/methi%20khakra/methi%20khakra%20(2).webp",
+      "/methi%20khakra/methi%20khakra%20(1).webp",
+      "/methi%20khakra/methi%20khakra%20(3).webp",
+      "/methi%20khakra/methi%20khakra%20(8).webp",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/5.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/BAJARI%20METHI/6.jpg",
     ],
   ),
   makeItem(
@@ -1196,7 +1173,13 @@ export const initialProducts: Product[] = [
     "Fiery red chilli punch paired with roasted garlic",
     "Zesty, spicy, and bold. Roasted on cast-iron tawas with garlic paste and coarse red chilli flakes.",
     ["Fiery Chilli", "Roasted Garlic", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour, vegetable oil & iodized salt",
+      "Garlic, red chilli & turmeric",
+      "No onion (contains garlic)",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Spicy Crunch",
@@ -1204,8 +1187,6 @@ export const initialProducts: Product[] = [
     [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/CHILLI%20GARLIC/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/CHILLI%20GARLIC/2.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/CHILLI%20GARLIC/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/CHILLI%20GARLIC/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/CHILLI%20GARLIC/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/CHILLI%20GARLIC/6.jpg",
     ],
@@ -1218,7 +1199,12 @@ export const initialProducts: Product[] = [
     "Clean wholesome wheat flavour baked crisp",
     "The purest expression of hand-rolled khakhra. Made with stone-ground whole wheat flour and light sea salt.",
     ["Whole Wheat", "Clean Taste", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Wheat flour, edible oil & iodized salt",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Everyday Classic",
@@ -1229,9 +1215,6 @@ export const initialProducts: Product[] = [
       "/plain%20khakra/plain%20khakra%20(3).webp",
       "/plain%20khakra/plain%20khakra%20(4).webp",
       "/plain%20khakra/plain%20khakra%20(5).webp",
-      "/plain%20khakra/plain%20khakra%20(6).webp",
-      "/plain%20khakra/plain%20khakra%20(7).webp",
-      "/plain%20khakra/plain%20khakra%20(8).webp",
     ],
   ),
   makeItem(
@@ -1239,10 +1222,10 @@ export const initialProducts: Product[] = [
     "Farali Khakhra",
     "khakhra",
     "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/1.jpg",
-    "Fasting-approved pure rajgira & sendha namak",
-    "Prepared strictly for fasting days (vrat / upvas) using grain-free rajgira and moraiyo flours with pure rock salt.",
-    ["Fasting Friendly", "Sendha Namak", "Baked"],
-    KHAKHRA_FEATURES,
+    "Fasting khakhra with rajgira, moraiyo, sago & potato",
+    "Prepared for fasting days using rajgira, moraiyo, sago, potato, cumin seeds, green chilli, black pepper, vegetable oil, and salt (labelled Salt, not rock salt). Contains potato — not Jain.",
+    ["Fasting Friendly", "No Onion, No Garlic", "Roasted (Not Fried)"],
+    FARALI_KHAKHRA_FEATURES,
     120,
     "200 g",
     "Upvas Special",
@@ -1251,7 +1234,6 @@ export const initialProducts: Product[] = [
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/1.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/2.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/3.jpg",
-      "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/4.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/5.jpg",
       "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/FARALI/6.jpg",
     ],
@@ -1263,8 +1245,15 @@ export const initialProducts: Product[] = [
     "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/1.jpg",
     "Wholesome protein-rich mung bean wafer crunch",
     "Slow-roasted golden gossamer discs made with pure stone-ground yellow mung bean flour and whole wheat. A light, nutritious Jain-sattvik roasted crunch.",
-    ["Pure Mung Dal", "Light Digestion", "Baked"],
-    KHAKHRA_FEATURES,
+    ["Pure Mung Dal", "Light Digestion", "Roasted (Not Fried)"],
+    [
+      "Roasted (Not Fried)",
+      "Whole wheat flour & mung bean",
+      "Vegetable oil, iodized salt & cumin",
+      "Red chilli, turmeric & spices",
+      "No onion, no garlic",
+      "Vacuum sealed",
+    ],
     120,
     "200 g",
     "Protein Rich",
@@ -1272,8 +1261,6 @@ export const initialProducts: Product[] = [
     [
         "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/1.jpg",
         "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/2.jpg",
-        "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/3.jpg",
-        "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/4.jpg",
         "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/5.jpg",
         "/wetransfer_bhakhris_2026-11-12_0630/Khakhras/MUG/6.jpg"
     ],
@@ -1286,7 +1273,12 @@ export const initialProducts: Product[] = [
     "Zesty citrus tang paired with spicy green chilli",
     "A vibrant combination of bright citrus lemon flavor with the fiery warmth of green chillies in a gossamer-thin disc.",
     ["Lemon Tang", "Green Chilli", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour",
+      "Lemon & chilli flavour",
+      "No artificial colours or preservatives",
+    ],
     120,
     "200 g",
     "Tangy Zest",
@@ -1300,7 +1292,12 @@ export const initialProducts: Product[] = [
     "Festive spiced crispy chorafali crunch baked thin",
     "Recreates the iconic Diwali chorafali crunch with gram flour, black salt, and dry mango seasoning in a baked khakhra.",
     ["Chorafali Masala", "Gujarati Festive", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour",
+      "Chorafali flavour",
+      "No artificial colours or preservatives",
+    ],
     120,
     "200 g",
     "Festive Hit",
@@ -1314,7 +1311,12 @@ export const initialProducts: Product[] = [
     "Dusted with authentic Gujarati digestive jiralu",
     "Sprinkled with authentic Saurashtra jiralu powder — a therapeutic digestive blend of cumin, ginger, and rock salt.",
     ["Digestive Jiralu", "Aromatic Cumin", "Baked"],
-    KHAKHRA_FEATURES,
+    [
+      "Baked",
+      "Whole wheat flour",
+      "Cumin (jeera) flavour",
+      "No artificial colours or preservatives",
+    ],
     120,
     "200 g",
     "Digestive Special",
@@ -1329,10 +1331,10 @@ export const initialProducts: Product[] = [
     "Bajari Methi Mobile Khakhra",
     "mobile-khakhra",
     imgBajraMethiKhakhra,
-    "Pocket-sized pearl millet & fenugreek crunch",
-    "Miniature 10cm crispy baked discs packed into portable pouches for mess-free snacking in the office or on the road.",
-    ["Pocket Sized", "Bajra Methi", "On-The-Go"],
-    MOBILE_KHAKHRA_FEATURES,
+    "Pocket-sized pearl millet & methi crunch",
+    "Compact baked discs packed into portable pouches for snacking on the go.",
+    ["Pocket Sized", "Bajari Methi", "On-The-Go"],
+    ["Pocket-sized", "Bajari (pearl millet) & methi", "On-the-go snack", "Full ingredient label pending"],
     110,
     "150 g",
     "Pocket Khakhra",
@@ -1343,10 +1345,10 @@ export const initialProducts: Product[] = [
     "Jeera Ajwain Mobile Khakhra",
     "mobile-khakhra",
     imgMobileJeeraAjwain,
-    "Bite-sized digestives with cumin & carom seeds",
-    "Infused with digestion-friendly jeera and ajwain, portioned perfectly for travel, flights, and lunchboxes.",
-    ["Pocket Sized", "Jeera Ajwain", "Digestive"],
-    MOBILE_KHAKHRA_FEATURES,
+    "Bite-sized discs with cumin & carom seeds",
+    "Compact baked discs flavoured with jeera and ajwain for travel and lunchboxes.",
+    ["Pocket Sized", "Jeera Ajwain", "On-The-Go"],
+    ["Pocket-sized", "Jeera (cumin) & ajwain", "On-the-go snack", "Full ingredient label pending"],
     110,
     "150 g",
     "Pocket Khakhra",
@@ -1357,10 +1359,10 @@ export const initialProducts: Product[] = [
     "Raagi Mobile Khakhra",
     "mobile-khakhra",
     imgMobileRagi,
-    "Crispy finger millet mini discs for healthy snacking",
-    "Bite-sized calcium-rich ragi discs that easily fit in your bag, car console, or backpack for guilt-free anytime munching.",
-    ["Pocket Sized", "Ragi Millet", "Superfood"],
-    MOBILE_KHAKHRA_FEATURES,
+    "Crispy finger millet mini discs for snacking",
+    "Bite-sized raagi discs packed into portable pouches for travel and office snacking.",
+    ["Pocket Sized", "Raagi Millet", "On-The-Go"],
+    ["Pocket-sized", "Raagi (finger millet)", "On-the-go snack", "Full ingredient label pending"],
     110,
     "150 g",
     "Pocket Khakhra",
@@ -1372,9 +1374,9 @@ export const initialProducts: Product[] = [
     "mobile-khakhra",
     imgMobileKokiBite,
     "Crunchy miniature spiced koki wafers",
-    "Inspired by Sindhi koki, packed in miniature wafer discs with onion seeds, cumin, and fresh herbal spices.",
+    "Inspired by Sindhi koki, packed in compact discs with methi and traditional spices.",
     ["Pocket Sized", "Koki Spices", "Travel Friendly"],
-    MOBILE_KHAKHRA_FEATURES,
+    ["Pocket-sized", "Koki spices & methi", "On-the-go snack", "Full ingredient label pending"],
     110,
     "150 g",
     "Pocket Khakhra",
@@ -1385,10 +1387,10 @@ export const initialProducts: Product[] = [
     "Lasuni Palak Mobile Khakhra",
     "mobile-khakhra",
     imgMobileLasuniPalak,
-    "Fresh spinach puree with roasted garlic in bite size",
-    "Pureed fresh palak (spinach) and fragrant garlic cloves kneaded into mini baked khakhras for iron-rich crunchy snacking.",
-    ["Pocket Sized", "Spinach & Garlic", "Iron Rich"],
-    MOBILE_KHAKHRA_FEATURES,
+    "Spinach & garlic in bite-size discs",
+    "Spinach (palak) and garlic kneaded into compact baked khakhras for snacking on the go.",
+    ["Pocket Sized", "Spinach & Garlic", "Contains Garlic"],
+    ["Pocket-sized", "Spinach (palak) & garlic", "Contains garlic", "Full ingredient label pending"],
     110,
     "150 g",
     "Pocket Khakhra",
@@ -1399,10 +1401,10 @@ export const initialProducts: Product[] = [
     "Juvar Mobile Khakhra",
     "mobile-khakhra",
     imgMobileJuvar,
-    "Gluten-friendly sorghum (jowar) mini crispy discs",
-    "Light, airy, and easily digestible white sorghum grain baked into convenient mini discs for health-conscious foodies.",
+    "Sorghum (jowar) mini crispy discs",
+    "White sorghum (juvar) baked into compact discs for easy travel and snacking.",
     ["Pocket Sized", "Juvar / Sorghum", "Light Crunch"],
-    MOBILE_KHAKHRA_FEATURES,
+    ["Pocket-sized", "Juvar (sorghum)", "On-the-go snack", "Full ingredient label pending"],
     110,
     "150 g",
     "Pocket Khakhra",
@@ -1410,17 +1412,143 @@ export const initialProducts: Product[] = [
   ),
 ];
 
-export const PRODUCTS_STORAGE_KEY = "saihira_products_catalog_v8";
+export const PRODUCTS_STORAGE_KEY = "saihira_products_catalog_v12";
+const DELETED_SLUGS_STORAGE_KEY = "saihira_deleted_product_slugs";
+
+export interface RemoteProductsSnapshot {
+  overrides?: Record<string, Partial<Product> & { slug?: string }>;
+  deletedSlugs?: string[];
+  stockBySlug?: Record<string, number>;
+}
+
+type ProductSyncAction =
+  | { type: "upsert"; product: Product }
+  | { type: "delete"; slug: string }
+  | { type: "reset" };
+
+let productSyncHandler: ((action: ProductSyncAction) => void) | null = null;
+
+export function registerProductSyncHandler(handler: (action: ProductSyncAction) => void): void {
+  productSyncHandler = handler;
+}
+
+function getDeletedProductSlugs(): Set<string> {
+  if (typeof window === "undefined") return new Set();
+  try {
+    const raw = localStorage.getItem(DELETED_SLUGS_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? new Set(parsed.map(String)) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function saveDeletedProductSlugs(slugs: Set<string>): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(DELETED_SLUGS_STORAGE_KEY, JSON.stringify([...slugs]));
+}
+
+export function applyRemoteProductsSnapshot(snapshot: RemoteProductsSnapshot): void {
+  if (typeof window === "undefined") return;
+  const deleted = new Set((snapshot.deletedSlugs ?? []).map(String));
+  saveDeletedProductSlugs(deleted);
+
+  const overrides = snapshot.overrides ?? {};
+  const stockBySlug = snapshot.stockBySlug ?? {};
+
+  const merged: Product[] = [];
+  const seen = new Set<string>();
+
+  for (const ip of initialProducts) {
+    if (deleted.has(ip.slug)) continue;
+    seen.add(ip.slug);
+    const ov = overrides[ip.slug];
+    const serverStock = stockBySlug[ip.slug];
+    merged.push({
+      ...ip,
+      ...(ov ? ov : {}),
+      // Keep bundled local image assets when override doesn't provide a custom image URL
+      image: ov?.image ? ov.image : ip.image,
+      gallery:
+        ov?.gallery && Array.isArray(ov.gallery) && ov.gallery.length > 0
+          ? ov.gallery
+          : ip.gallery,
+      price: ov?.price !== undefined ? Number(ov.price) : ip.price,
+      stock:
+        serverStock !== undefined
+          ? Number(serverStock)
+          : ov?.stock !== undefined
+            ? Number(ov.stock)
+            : ip.stock,
+    });
+  }
+
+  for (const [slug, ov] of Object.entries(overrides)) {
+    if (seen.has(slug) || deleted.has(slug) || !ov || !ov.name) continue;
+    seen.add(slug);
+    const serverStock = stockBySlug[slug];
+    merged.unshift({
+      id: ov.id || slug,
+      slug,
+      name: ov.name,
+      category: (ov.category as Category) || "bhakhri",
+      image: ov.image || plain,
+      gallery: ov.gallery && ov.gallery.length > 0 ? ov.gallery : [ov.image || plain],
+      tagline: ov.tagline || ov.name,
+      description:
+        ov.description || `Handcrafted, slow-roasted ${ov.name} prepared with authentic ingredients.`,
+      notes: Array.isArray(ov.notes) ? ov.notes : ["Handmade", "Roasted", "Crisp"],
+      price: Number(ov.price ?? 0),
+      ...(ov.salePrice ? { salePrice: Number(ov.salePrice) } : {}),
+      weight: ov.weight || "200 g",
+      stock:
+        serverStock !== undefined
+          ? Number(serverStock)
+          : ov.stock !== undefined
+            ? Number(ov.stock)
+            : 40,
+      rating: ov.rating ? Number(ov.rating) : 4.9,
+      badge: ov.badge || "New Arrival",
+      family: ov.family || "Handcrafted Special",
+      sku: ov.sku || `SHM-${slug.toUpperCase()}`,
+    });
+  }
+
+  saveStoredProducts(merged);
+}
+
+let hasFetchedProductsFromServer = false;
+
+export async function syncProductsFromServer(force = false): Promise<void> {
+  if (typeof window === "undefined") return;
+  if (hasFetchedProductsFromServer && !force) return;
+  hasFetchedProductsFromServer = true;
+  try {
+    const res = await fetch("/api/products.php", {
+      method: "GET",
+      cache: "no-store",
+    });
+    const ct = res.headers.get("content-type") ?? "";
+    if (!res.ok || !ct.includes("application/json")) return;
+    const data = (await res.json()) as RemoteProductsSnapshot;
+    applyRemoteProductsSnapshot(data);
+  } catch {
+    // Non-blocking fallback for local Vite dev without PHP
+  }
+}
 
 /* ---------------- Dynamic Product Storage API ---------------- */
 
 export function getStoredProducts(): Product[] {
   if (typeof window === "undefined") return initialProducts;
   try {
+    const deleted = getDeletedProductSlugs();
     const raw = localStorage.getItem(PRODUCTS_STORAGE_KEY);
     if (!raw) {
-      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(initialProducts));
-      return initialProducts;
+      const initial = initialProducts.filter((ip) => !deleted.has(ip.slug));
+      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(initial));
+      return initial;
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
@@ -1428,37 +1556,37 @@ export function getStoredProducts(): Product[] {
       const deduplicated: Product[] = [];
       for (const item of parsed) {
         const key = item.slug || item.id;
-        if (key && !seen.has(key)) {
+        if (key && !seen.has(key) && !deleted.has(key)) {
           seen.add(key);
           const canonical = initialProducts.find((ip) => ip.slug === key);
           if (canonical) {
             deduplicated.push({
               ...canonical,
               ...item,
-              image: canonical.image || item.image,
+              image: item.image || canonical.image,
               gallery: canonical.gallery && canonical.gallery.length > 0 ? canonical.gallery : (item.gallery || [canonical.image]),
-              tagline: canonical.tagline,
-              description: canonical.description,
+              tagline: item.tagline || canonical.tagline,
+              description: item.description || canonical.description,
               features: canonical.features,
               price: item.price ?? canonical.price,
               stock: item.stock ?? canonical.stock,
-              weight: canonical.weight,
+              weight: item.weight || canonical.weight,
             });
           } else {
             deduplicated.push(item);
           }
         }
       }
-      // Make sure all initialProducts are always present
+      // Make sure non-deleted initialProducts are always present
       for (const ip of initialProducts) {
-        if (!seen.has(ip.slug)) {
+        if (!seen.has(ip.slug) && !deleted.has(ip.slug)) {
           seen.add(ip.slug);
           deduplicated.push(ip);
         }
       }
       return deduplicated;
     }
-    return initialProducts;
+    return initialProducts.filter((ip) => !deleted.has(ip.slug));
   } catch {
     return initialProducts;
   }
@@ -1529,6 +1657,9 @@ export function addProduct(p: Partial<Product> & { name: string; price: number }
 
   const updated = [created, ...current];
   saveStoredProducts(updated);
+  const deleted = getDeletedProductSlugs();
+  if (deleted.delete(created.slug)) saveDeletedProductSlugs(deleted);
+  productSyncHandler?.({ type: "upsert", product: created });
   return created;
 }
 
@@ -1557,22 +1688,31 @@ export function updateProduct(slugOrId: string, updates: Partial<Product>): Prod
 
   if (updatedProduct) {
     saveStoredProducts(updated);
+    productSyncHandler?.({ type: "upsert", product: updatedProduct });
   }
   return updatedProduct;
 }
 
 export function deleteProduct(slugOrId: string): boolean {
   const current = getStoredProducts();
+  const target = current.find((p) => p.slug === slugOrId || p.id === slugOrId);
   const filtered = current.filter((p) => p.slug !== slugOrId && p.id !== slugOrId);
   if (filtered.length !== current.length) {
+    const slug = target?.slug || slugOrId;
+    const deleted = getDeletedProductSlugs();
+    deleted.add(slug);
+    saveDeletedProductSlugs(deleted);
     saveStoredProducts(filtered);
+    productSyncHandler?.({ type: "delete", slug });
     return true;
   }
   return false;
 }
 
 export function resetProductsCatalog(): Product[] {
+  saveDeletedProductSlugs(new Set());
   saveStoredProducts(initialProducts);
+  productSyncHandler?.({ type: "reset" });
   return initialProducts;
 }
 

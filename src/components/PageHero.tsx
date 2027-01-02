@@ -19,32 +19,33 @@ export function PageHero({
   breadcrumbs = [{ label: "Home", to: "/" }],
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-border/80 bg-[#FAF6F0] py-16 sm:py-20 md:py-24">
-      {/* Background Editorial Image - Clearly Visible & Appetizing */}
+    <section className="relative overflow-hidden border-b border-border/80 bg-[#1A0F08] py-16 sm:py-20 md:py-24">
+      {/* Background Editorial Image - Sharp & Clearly Visible */}
       <img
         src={image}
-        alt="Page hero background"
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.98] filter"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Gentle Luminous Warm Scrim + Radial Center Halo for High-Contrast Readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/78 via-[#FAF6F0]/65 to-[#FAF6F0]/90 backdrop-blur-[1px]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_90%_at_50%_50%,rgba(250,246,240,0.96)_0%,rgba(250,246,240,0.9)_52%,rgba(250,246,240,0.35)_86%,transparent_100%)]" />
+      {/* Balanced Warm Espresso Scrim + Gentle Center Focus Halo for Clear Image & Crisp Readability */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1A0F08]/50 via-[#1A0F08]/36 to-[#1A0F08]/58" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_78%_at_50%_50%,rgba(26,15,8,0.44)_0%,rgba(26,15,8,0.16)_58%,transparent_100%)]" />
 
-      <div className="relative mx-auto max-w-4xl px-6 text-center text-[#2A1810]">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center text-[#FFF9F2]">
         {/* Breadcrumb Navigation */}
         {breadcrumbs.length > 0 && (
-          <nav className="mb-4 flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-[#4A3528] font-semibold">
+          <nav className="mb-4 flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-[#F5E6D3]/90 font-semibold [text-shadow:0_1px_4px_rgba(0,0,0,0.55)]">
             {breadcrumbs.map((b, i) => (
               <span key={i} className="flex items-center gap-2">
                 {b.to ? (
-                  <Link to={b.to} className="transition-colors hover:text-[#8C4A19] font-semibold">
+                  <Link to={b.to} className="transition-colors hover:text-[#F4C484] font-semibold">
                     {b.label}
                   </Link>
                 ) : (
-                  <span className="text-[#2A1810] font-bold">{b.label}</span>
+                  <span className="text-[#FFF9F2] font-bold">{b.label}</span>
                 )}
-                {i < breadcrumbs.length - 1 && <span className="text-[#8C4A19]/75">/</span>}
+                {i < breadcrumbs.length - 1 && <span className="text-[#F4C484]/80">/</span>}
               </span>
             ))}
           </nav>
@@ -52,31 +53,31 @@ export function PageHero({
 
         {/* Eyebrow with Hairline Dashes */}
         {eyebrow && (
-          <div className="flex items-center justify-center gap-3 text-[#8C4A19] mb-3">
-            <span className="h-px w-8 bg-[#8C4A19]/70" />
-            <span className="font-sans text-[0.72rem] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#8C4A19]">
+          <div className="flex items-center justify-center gap-3 text-[#F5CFA0] mb-3 [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+            <span className="h-px w-8 bg-[#F4C484]/80" />
+            <span className="font-sans text-[0.72rem] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#F5CFA0]">
               {eyebrow}
             </span>
-            <span className="h-px w-8 bg-[#8C4A19]/70" />
+            <span className="h-px w-8 bg-[#F4C484]/80" />
           </div>
         )}
 
         {/* Title */}
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-[#2A1810] leading-tight [&_em]:text-[#8C4A19] [&_em]:font-medium">
+        <h1 className="mt-2 font-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-[#FFF9F2] leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.5)] [&_em]:text-[#F4C484] [&_em]:font-medium">
           {title}
         </h1>
 
         {/* Subtitle */}
         {subtitle && (
-          <p className="mx-auto mt-4 max-w-2xl font-sans text-base sm:text-lg font-medium leading-relaxed text-[#3B2A20]">
+          <p className="mx-auto mt-4 max-w-2xl font-sans text-base sm:text-lg font-medium leading-relaxed text-[#F7EFE4]/95 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
             {subtitle}
           </p>
         )}
 
         {/* Clean Heritage Pill */}
         {badge && (
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#8C4A19]/25 bg-[#FAF6F0]/95 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#7C3F12] shadow-xs backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#8C4A19]" />
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#F4C484]/45 bg-[#1A0F08]/55 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#F6D6AB] shadow-sm backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F4C484]" />
             <span>{badge}</span>
           </div>
         )}

@@ -14,13 +14,13 @@ export const Route = createFileRoute("/products/")({
       {
         name: "description",
         content:
-          "Browse our weekly fresh batch of handcrafted Bhakhris, Premium Bhakhris, Gluten-Free, No-Salt, Rotlas, Baked Khakhras, and Mobile Khakhras.",
+          "Browse all 54 varieties of Bhakhris, Premium Bhakhris, Gluten-Free, No-Salt, Rotlas, Khakhras, and Mobile Khakhras.",
       },
-      { property: "og:title", content: "All Bhakhris & Khakhras | SAIHIRA" },
+      { property: "og:title", content: "All Bhakhris, Khakhras & Rotlas | SAIHIRA" },
       {
         property: "og:description",
         content:
-          "Weekly fresh batch dispatched catalog: Bhakhris, Khakhras, and Rotlas roasted slowly on cast-iron tawas.",
+          "Full catalogue of Bhakhris, baked or roasted Khakhras, and Rotlas.",
       },
     ],
   }),
@@ -43,15 +43,14 @@ function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Weekly Fresh Batch Dispatched"
+        eyebrow="Our Products"
         title={
           <>
-            Authentic Bhakhris & <em>Khakhras</em>
+            Bhakhri, Khakhra &amp; <em>Rotla</em>
           </>
         }
-        subtitle="Our prime specialty is handcrafted Bhakhri — our primary and most important product, slow-roasted on cast-iron tawas alongside 100% baked, paper-thin Khakhras and rustic Rotlas with pure quality edible oil."
+        subtitle="Browse our full range of Bhakhris, baked or roasted Khakhras, and Rotlas."
         image={HERO_IMG}
-        badge="100% Iron Tawa Roasted · Zero Preservatives"
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Our Snacks" }]}
       />
 
@@ -120,7 +119,7 @@ function ProductsPage() {
                 No-Salt Bhakhri Range:
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> 100% Zero Added Salt / Sodium
+                <span className="text-accent font-bold">✓</span> Zero Added Salt / Sodium
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent font-bold">✓</span> Heart & Wellness Friendly
@@ -138,7 +137,7 @@ function ProductsPage() {
                 Gluten-Free Bhakhri Range:
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> 100% Wheat-Free & Gluten-Free Flours
+                <span className="text-accent font-bold">✓</span> Wheat-Free &amp; Gluten-Free Flours
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent font-bold">✓</span> Dedicated Tawas & Small Batches
@@ -162,7 +161,7 @@ function ProductsPage() {
                 <span className="text-accent font-bold">✓</span> Thick, Hearty & Rustic Texture
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Desi Gud Naturally Sweetened Option
+                <span className="text-accent font-bold">✓</span> Desi Gud (Bajari Gud Rotla only)
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent font-bold">✓</span> Saurashtra Village Heritage
@@ -180,7 +179,7 @@ function ProductsPage() {
                 <span className="text-accent font-bold">✓</span> Mess-Free Snacking On-The-Go
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> 100% Baked & Crispy
+                <span className="text-accent font-bold">✓</span> Baked or Roasted, Not Fried
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent font-bold">✓</span> Ideal for Travel, Office & Lunchboxes
@@ -192,13 +191,10 @@ function ProductsPage() {
                 Baked Khakhra Range:
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Paper-Thin Gossamer Discs
+                <span className="text-accent font-bold">✓</span> Thin, Crisp Discs
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> 100% Slow Baked on Iron Tawas
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Stone-Ground Whole Wheat & Millets
+                <span className="text-accent font-bold">✓</span> Baked or Roasted, Not Fried
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent font-bold">✓</span> Vacuum Sealed Freshness Barrier
@@ -206,23 +202,16 @@ function ProductsPage() {
             </>
           ) : (
             <>
-              <span className="font-semibold text-accent uppercase tracking-wider">
-                Weekly Fresh Quality Promise:
-              </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Prime Product: Handcrafted Bhakhri
+                <span className="text-accent font-bold">✓</span> No Added Preservatives
               </span>
+              <span className="text-muted-foreground">|</span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> 100% Baked Khakhras (Never Fried)
+                <span className="text-accent font-bold">✓</span> Not Fried
               </span>
+              <span className="text-muted-foreground">|</span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Pure Quality Edible Vegetable Oil
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Zero Artificial Colours or Preservatives
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="text-accent font-bold">✓</span> Fresh Batches Dispatched Weekly
+                <span className="text-accent font-bold">✓</span> Vacuum Packed
               </span>
             </>
           )}
